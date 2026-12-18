@@ -35,7 +35,7 @@ GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-ADMIN_BASE_URL = os.environ.get("ADMIN_BASE_URL", "https://heomi.github.io/zip-housing")
+ADMIN_BASE_URL = os.environ.get("ADMIN_BASE_URL", "https://green2sunny-dot.github.io/zip-housing")
 
 
 def load_notified_ids() -> set:
