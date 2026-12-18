@@ -58,48 +58,61 @@ def fetch_announcements(api_key: str) -> list:
         return _dummy_announcements()
 
     all_items = []
-    for spl_tp_cd in SUPPLY_TYPE_CODES:
-        items = _fetch_page(api_key, spl_tp_cd)
+    page = 1
+    while True:
+        items, total = _fetch_page(api_key, page)
         all_items.extend(items)
+        if not items or len(all_items) >= total:
+            break
+        page += 1
         time.sleep(0.3)
 
-    logger.info(f"마이홈포털 전체 수집: {len(all_items)}건")
+    logger.info(f"마이홈포털 전체 수집: {len(all_items)}건 (총 {total}건)")
     return all_items
 
 
-def _fetch_page(api_key: str, spl_tp_cd: str, page: int = 1, per_page: int = 100) -> list:
+def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> tuple:
     params = {
         "serviceKey": api_key,
         "pageNo": page,
         "numOfRows": per_page,
-        "CNT_CD": spl_tp_cd,
         "type": "json",
     }
     try:
         resp = requests.get(MYHOME_API, params=params, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-        return _extract_items(data)
+        logger.debug(f"API 응답 키: {list(data.keys()) if isinstance(data, dict) else type(data)}")
+        items, total = _extract_items(data)
+        return items, total
     except requests.RequestException as e:
-        logger.error(f"마이홈포털 API 오류 (유형 {spl_tp_cd}): {e}")
-        return []
+        logger.error(f"마이홈포털 API 오류: {e}")
+        return [], 0
     except (ValueError, KeyError) as e:
         logger.error(f"마이홈포털 응답 파싱 오류: {e}")
-        return []
+        return [], 0
 
 
-def _extract_items(data: dict) -> list:
+def _extract_items(data: dict) -> tuple:
     try:
+        # XML 오류 응답 감지
+        if isinstance(data, str) or "OpenAPI_ServiceResponse" in str(data):
+            logger.error(f"API 오류 응답: {str(data)[:200]}")
+            return [], 0
+
         body = data.get("response", {}).get("body", {})
+        total = int(body.get("totalCount", 0))
         items = body.get("items", {})
         if not items:
-            return []
+            logger.info(f"items 비어있음. body 키: {list(body.keys())}")
+            return [], total
         item_list = items.get("item", [])
         if isinstance(item_list, dict):
             item_list = [item_list]
-        return item_list if isinstance(item_list, list) else []
-    except (AttributeError, TypeError):
-        return []
+        return (item_list if isinstance(item_list, list) else []), total
+    except (AttributeError, TypeError) as e:
+        logger.error(f"_extract_items 오류: {e}, data 타입: {type(data)}")
+        return [], 0
 
 
 def filter_relevant(announcements: list) -> list:
