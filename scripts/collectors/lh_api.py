@@ -45,15 +45,21 @@ def fetch_announcements(api_key: str) -> list:
     if not api_key:
         return _dummy_announcements()
 
+    # 6개월치 조회 (기본값 2개월보다 넓게)
+    today = datetime.now(KST)
+    pan_ed_dt = today.strftime("%Y%m%d")
+    pan_st_dt = (today.replace(year=today.year if today.month > 6 else today.year - 1,
+                               month=(today.month - 6) % 12 or 12)).strftime("%Y%m%d")
+
     all_items = []
     page = 1
     per_page = 100
     while True:
-        items = _fetch_page(api_key, page, per_page)
+        items, total = _fetch_page(api_key, page, per_page, pan_st_dt, pan_ed_dt)
         if not items:
             break
         all_items.extend(items)
-        if len(items) < per_page:
+        if len(all_items) >= total or len(items) < per_page:
             break
         page += 1
         time.sleep(0.3)
@@ -62,82 +68,48 @@ def fetch_announcements(api_key: str) -> list:
     return all_items
 
 
-def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
-    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
+def _fetch_page(api_key: str, page: int = 1, per_page: int = 100,
+                pan_st_dt: str = "", pan_ed_dt: str = "") -> tuple:
+    # 명세서 기준 올바른 파라미터명 사용
+    url = (
+        f"{LH_API}?serviceKey={api_key}"
+        f"&PAGE={page}&PG_SZ={per_page}"
+        f"&UPP_AIS_TP_CD=06"   # 임대주택만
+        f"&PAN_ST_DT={pan_st_dt}&PAN_ED_DT={pan_ed_dt}"
+    )
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         data = resp.json()
 
-        # 리스트 형식으로 바로 반환하는 경우
-        if isinstance(data, list):
-            first_keys = list(data[0].keys()) if data else []
-            logger.info(f"리스트 응답: {len(data)}건, 첫 항목 키: {first_keys}")
-
-            # [{"dsSch": {...}}, ...] 구조 처리
-            if data and "dsSch" in data[0]:
-                announcements = []
-                for i, wrapper in enumerate(data):
-                    ds = wrapper.get("dsSch", {})
-                    logger.info(f"dsSch[{i}] 타입: {type(ds).__name__}, 키: {list(ds.keys()) if isinstance(ds, dict) else '(리스트)' if isinstance(ds, list) else ds}")
-                    if isinstance(ds, list):
-                        logger.info(f"  → 리스트 {len(ds)}건")
-                        announcements.extend(ds)
-                    elif isinstance(ds, dict):
-                        # dsList 또는 dsDetail 키 탐색
-                        for list_key in ["dsList", "dsDetail", "dsSchList"]:
-                            if list_key in ds:
-                                ds_list = ds[list_key]
-                                logger.info(f"  → {list_key} {len(ds_list) if isinstance(ds_list, list) else '단건'}건")
-                                if isinstance(ds_list, list):
-                                    announcements.extend(ds_list)
-                                elif isinstance(ds_list, dict):
-                                    announcements.append(ds_list)
-                                break
-                        else:
-                            # 리스트 키 없으면 이 dict 자체가 단건 공고일 수 있음
-                            keys = list(ds.keys())
-                            if any(k in keys for k in ["PAN_NM", "HTY_NM", "CCR_CNNT_SYS_DS_CD"]):
-                                announcements.append(ds)
-                logger.info(f"dsSch 언래핑 후: {len(announcements)}건, 샘플 키: {list(announcements[0].keys())[:8] if announcements else '없음'}")
-                return announcements
-
-            return data
-
-        # 딕셔너리 형식
-        if isinstance(data, dict):
-            if "OpenAPI_ServiceResponse" in data:
+        if not isinstance(data, list):
+            if isinstance(data, dict) and "OpenAPI_ServiceResponse" in data:
                 err = data["OpenAPI_ServiceResponse"].get("cmmMsgHeader", {})
-                logger.error(f"API 오류: {err.get('errMsg')} / {err.get('returnAuthMsg')}")
-                return []
+                logger.error(f"API 오류: {err.get('returnAuthMsg')}")
+            else:
+                logger.error(f"예상치 못한 응답 타입: {type(data)}")
+            return [], 0
 
-            # 표준 data.go.kr 형식
-            if "response" in data:
-                body = data["response"].get("body", {})
-                items = body.get("items", {})
-                if not items:
-                    logger.info(f"items 없음. totalCount={body.get('totalCount', 0)}")
-                    return []
-                item_list = items.get("item", [])
-                if isinstance(item_list, dict):
-                    item_list = [item_list]
-                return item_list if isinstance(item_list, list) else []
+        # 구조: [{"dsSch": [쿼리파라미터]}, {"resHeader": [...], "dsList": [공고목록]}]
+        ds_list = []
+        total = 0
+        for element in data:
+            if "dsList" in element:
+                raw_list = element["dsList"]
+                ds_list = raw_list if isinstance(raw_list, list) else [raw_list]
+                if ds_list:
+                    total = int(ds_list[0].get("ALL_CNT", len(ds_list)))
+                break
 
-            # LH 자체 형식
-            if "dsSch" in data:
-                return data["dsSch"].get("dsList", [])
+        logger.info(f"PAGE {page}: {len(ds_list)}건 (전체 {total}건)")
+        return ds_list, total
 
-            logger.error(f"알 수 없는 형식. 키: {list(data.keys())}")
-            for k, v in list(data.items())[:2]:
-                logger.info(f"  [{k}]: {str(v)[:300]}")
-
-        return []
     except requests.RequestException as e:
         logger.error(f"LH API 오류: {e}")
-        return []
+        return [], 0
     except (ValueError, KeyError) as e:
-        logger.error(f"LH API 응답 파싱 오류: {e}")
-        return []
+        logger.error(f"LH API 파싱 오류: {e}")
+        return [], 0
 
 
 def filter_relevant(announcements: list) -> list:
@@ -184,42 +156,14 @@ def normalize_announcement(raw: dict) -> dict:
         json.dumps(raw, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()[:16]
 
-    # LH API 필드명 (표준형 + LH자체형 모두 처리)
-    title = (
-        raw.get("PAN_NM")               # LH: 공고명
-        or raw.get("panmNm")
-        or raw.get("SBD_LGO_NM")
-        or "공고명 없음"
-    )
-    region = (
-        raw.get("SUBSCRPT_AREA_CODE_NM") # LH: 청약지역명
-        or raw.get("CNT_AREA_NM")
-        or raw.get("sidoCdNm")
-        or "전국"
-    )
-    apply_start = (
-        raw.get("RCRIT_PBLANC_DE")       # LH: 모집공고일
-        or raw.get("rcritPblancDe")
-        or ""
-    )
-    apply_end = (
-        raw.get("CLSG_DE")               # LH: 접수마감일
-        or raw.get("przwnerPresnatnDe")
-        or raw.get("endDe")
-        or ""
-    )
-    supply_type = (
-        raw.get("HTY_NM")                # LH: 주택유형명
-        or raw.get("splTypeNm")
-        or ""
-    )
-    pan_id = raw.get("PAN_ID") or raw.get("pblancNo") or ""
-    detail_url = (
-        raw.get("LH_URL")
-        or raw.get("pblancUrl")
-        or f"https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWtanc.do?panId={pan_id}"
-        if pan_id else "https://apply.lh.or.kr"
-    )
+    # LH API 명세서 기준 필드명
+    title = raw.get("PAN_NM") or "공고명 없음"
+    region = raw.get("CNP_CD_NM") or "전국"
+    apply_start = raw.get("PAN_NT_ST_DT") or raw.get("PAN_DT") or ""
+    apply_end = raw.get("CLSG_DT") or ""
+    supply_type = raw.get("AIS_TP_CD_NM") or raw.get("UPP_AIS_TP_NM") or ""
+    pan_id = raw.get("PAN_ID") or ""
+    detail_url = raw.get("DTL_URL") or raw.get("DTL_URL_MOB") or "https://apply.lh.or.kr"
 
     return {
         "id": f"lh_{content_hash}",
