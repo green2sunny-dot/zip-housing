@@ -63,7 +63,7 @@ def fetch_announcements(api_key: str) -> list:
 
 
 def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
-    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json&PAN_SS=1"
+    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
