@@ -26,22 +26,22 @@ body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(
 .screen.active{display:flex}
 
 /* ════════════════════════════════
-   COVER (scroll-animated)
+   COVER
 ════════════════════════════════ */
 html.entry-active,
-body.entry-active{height:auto}
+body.entry-active{height:100%;overflow:hidden}
 
-#entry.active{display:block}
+#entry.active{display:flex;flex-direction:column;height:100svh;overflow-y:auto}
 
 #cv-track{
-  min-height:200vh;
+  flex:1;
+  display:flex;
+  flex-direction:column;
   background:#DDD2EF;
 }
 
 #cv-stage{
-  position:sticky;
-  top:0;
-  min-height:100svh;
+  flex:1;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -56,28 +56,100 @@ body.entry-active{height:auto}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:clamp(20px,2.5vh,28px);
+  gap:clamp(16px,2vh,24px);
   width:100%;
   min-width:0;
   overflow-x:hidden;
-  padding-top:clamp(16px,2.5vh,28px);
-  padding-bottom:clamp(8px,1vh,16px);
+  padding-top:clamp(12px,1.8vh,22px);
+  padding-bottom:clamp(6px,.8vh,12px);
   min-height:0;
 }
 
-#cv-en-title{
-  font-family:'Montserrat','Black Han Sans',sans-serif;
-  font-weight:900;
-  font-size:clamp(28px,8vw,120px);
-  letter-spacing:-.02em;
-  line-height:1.0;
-  color:var(--cv-title-color);
-  text-align:center;
-  white-space:nowrap;
-  max-width:calc(100% - 48px);
-  min-width:0;
-  will-change:transform,opacity;
+.cv-desc-sub{
+  font-size:clamp(12px,.95vw,14px);
+  font-weight:700;
+  color:rgba(50,23,77,.65);
+  letter-spacing:-.005em;
+  margin-bottom:clamp(6px,.7vh,10px);
 }
+
+.cv-notices{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(6px,.7vh,10px);
+  align-items:stretch;
+  width:100%;
+  max-width:600px;
+  padding:0 24px;
+  flex-shrink:0;
+}
+.cv-notice-block{
+  flex:1;
+  background:rgba(50,23,77,.06);
+  border-radius:4px;
+  padding:clamp(7px,.9vh,10px) clamp(10px,1vw,14px);
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.cv-notice-label{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:rgba(50,23,77,.45);
+  line-height:1.3;
+}
+.cv-notice-text{
+  font-size:clamp(11px,.82vw,12px);
+  color:rgba(50,23,77,.62);
+  line-height:1.55;
+  word-break:keep-all;
+}
+.cv-notice-big{
+  font-size:clamp(11px,.82vw,12px);
+  color:rgba(50,23,77,.62);
+  line-height:1.55;
+  word-break:keep-all;
+}
+
+.cv-btn-row{
+  display:flex;
+  gap:clamp(8px,.8vw,12px);
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  flex-shrink:0;
+}
+.cv-btn-primary{
+  background:#32174D;
+  color:#fff;
+  border:none;
+  padding:clamp(9px,1.2vh,12px) clamp(16px,1.5vw,24px);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  font-size:clamp(13px,.95vw,15px);
+  font-weight:700;
+  cursor:pointer;
+  letter-spacing:-.01em;
+  transition:background .15s;
+  white-space:nowrap;
+}
+.cv-btn-primary:hover{background:#4a1f70}
+.cv-btn-emg{
+  background:transparent;
+  color:var(--r600);
+  border:1.5px solid var(--r600);
+  padding:clamp(9px,1.2vh,12px) clamp(16px,1.5vw,24px);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  font-size:clamp(13px,.95vw,15px);
+  font-weight:700;
+  cursor:pointer;
+  letter-spacing:-.01em;
+  transition:background .15s;
+  white-space:nowrap;
+}
+.cv-btn-emg:hover{background:var(--r100)}
+
 
 #cv-book-perspective{
   perspective:1200px;
@@ -171,6 +243,7 @@ body.entry-active{height:auto}
   transition:color .15s;letter-spacing:-.01em;
 }
 .cv-bnav-link:hover{color:#32174D}
+.cv-bnav-pro{color:rgba(50,23,77,.8)!important;font-style:italic}
 .cv-bnav-sep{
   width:1px;height:12px;
   background:rgba(50,23,77,.2);
@@ -199,71 +272,49 @@ body.entry-active{height:auto}
 }
 .cv-bnav-drop-menu button:hover{background:var(--s1)}
 
+.cv-team-credit{
+  width:100%;
+  text-align:center;
+  padding:0 clamp(16px,2.5vw,32px);
+  font-size:clamp(11px,.72vw,12.5px);
+  color:rgba(50,23,77,.46);
+  line-height:1.65;
+  word-break:keep-all;
+  flex-shrink:0;
+  margin-bottom:clamp(4px,.5vh,8px);
+  white-space:nowrap;
+}
+
+@media(max-height:850px){
+  .cv-content{gap:clamp(10px,1.4vh,16px)}
+}
+
 @media(max-width:767px){
-  .cv-content{padding-top:60px;gap:clamp(12px,1.8vh,18px)}
-  #cv-en-title{white-space:normal;text-align:center;padding:0 20px;max-width:100%;font-size:clamp(28px,8vw,56px)}
+  .cv-content{padding-top:20px;gap:clamp(10px,1.6vh,16px)}
   .cv-book-spine{left:-11px;width:11px}
   #cv-ko-title{font-size:clamp(18px,5vw,24px);padding:0 16px}
   #cv-desc-text{font-size:clamp(14px,3.8vw,16px);padding:0 20px;line-height:1.75}
-  .cv-bottom-nav{justify-content:center;flex-wrap:wrap;padding:12px 16px 20px}
+  .cv-bottom-nav{justify-content:center;flex-wrap:wrap;padding:12px 16px 20px;gap:0}
+  .cv-bnav-link{white-space:normal;text-align:center}
+  .cv-notices{padding:0 20px}
+  .cv-btn-row{flex-direction:column;align-items:stretch;width:calc(100% - 40px);max-width:360px}
+  .cv-btn-primary{text-align:center;padding:13px 20px;font-size:14px}
+  .cv-team-credit{font-size:11px;white-space:normal}
 }
 
 @media(max-height:640px){
   .cv-content{gap:10px}
   #cv-book{max-width:clamp(130px,28vw,200px)}
-  #cv-desc-text{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
-  #cv-en-title,#cv-book,#cv-ko-title,#cv-desc-text{
+  #cv-book,#cv-ko-title,#cv-desc-text{
     will-change:auto!important;
     transform:none!important;
     opacity:1!important;
   }
 }
 
-/* ════════════════════════════════
-   INTRO SCROLL SECTION
-════════════════════════════════ */
-#intro-scroll{
-  background:#DDD2EF;
-  padding:clamp(80px,12vh,120px) clamp(24px,6vw,80px);
-}
-.intro-inner{max-width:1000px;margin:0 auto}
-#intro-text{
-  font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:clamp(48px,5.5vw,64px);
-  font-weight:800;
-  line-height:1.5;
-  letter-spacing:-.025em;
-  word-break:keep-all;
-  display:block;
-  margin:0;padding:0;
-}
-.intro-word{display:inline;white-space:nowrap}
-.intro-ch{display:inline}
-.intro-line{display:block}
-@media(max-width:767px){
-  .intro-line{display:inline}
-  #intro-text{font-size:clamp(28px,7.5vw,36px)}
-}
-.intro-cta{
-  display:inline-block;
-  margin-top:40px;
-  background:#32174D;color:#fff;border:none;
-  font-size:clamp(14px,1.1vw,16px);font-weight:700;
-  padding:16px 28px;cursor:pointer;
-  letter-spacing:-.01em;
-  transition:background .15s;
-}
-.intro-cta:hover{background:#4a1f70}
-@media(max-width:767px){
-  #intro-scroll{padding:60px 20px 72px}
-  .intro-cta{display:block;width:100%;text-align:center;padding:16px}
-}
-@media(prefers-reduced-motion:reduce){
-  .intro-ch{color:var(--cv-title-color)!important}
-}
 
 /* ════════════════════════════════
    TREE
@@ -361,6 +412,14 @@ body.entry-active{height:auto}
   box-shadow:0 6px 20px rgba(45,0,84,.18);transition:background .15s,transform .1s;
 }
 .msg-cont:active{transform:scale(.99)}
+.msg-emg-btn{background:transparent;color:var(--r600);border:1.5px solid var(--r600);font-family:inherit;font-size:14px;font-weight:700;padding:14px;cursor:pointer;margin-bottom:12px;width:100%;text-align:center}
+.msg-emg-btn:hover{background:var(--r100)}
+.msg-disclaimer{font-size:12px;color:var(--t3);line-height:1.6;margin-bottom:16px;word-break:keep-all}
+.msg-ygsc-box{background:var(--p100);border-left:3px solid var(--p400);padding:14px 16px;margin-bottom:20px}
+.msg-ygsc-title{font-size:13px;font-weight:800;color:var(--p800);margin-bottom:10px}
+.msg-ygsc-list{font-size:13px;color:var(--t2);line-height:1.9;padding-left:16px;margin:0 0 12px}
+.msg-ygsc-btn{display:block;font-size:13px;font-weight:700;color:var(--p700);text-decoration:none;border:1.5px solid var(--p400);padding:10px 14px;text-align:center}
+.msg-ygsc-btn:hover{background:var(--p200);border-color:var(--p500)}
 
 /* ════════════════════════════════
    RESULT
@@ -388,6 +447,86 @@ body.entry-active{height:auto}
 
 .rsec{background:var(--s0);border-radius:0;padding:28px 32px;margin-bottom:24px}
 .rsec-h{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.contact-info{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;color:var(--t2);margin-top:4px}
+.contact-org{font-weight:600;color:var(--t1)}
+.contact-tel{font-size:16px;font-weight:800;color:var(--p700);text-decoration:none;padding:6px 12px;background:var(--p100);border-radius:4px}
+.contact-tel:hover{background:var(--p200)}
+/* LH intro */
+.lh-intro-lead{font-size:15px;color:var(--t2);line-height:1.8;margin-bottom:20px;word-break:keep-all}
+.lh-type-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.lh-type-card{background:var(--s1);border-left:4px solid var(--p400);padding:14px 16px}
+.lh-type-icon{font-size:20px;margin-bottom:6px}
+.lh-type-name{font-size:14px;font-weight:800;color:var(--p800);margin-bottom:4px;letter-spacing:-.01em}
+.lh-type-desc{font-size:13px;color:var(--t2);line-height:1.7;word-break:keep-all}
+.lh-intro-note{font-size:13px;color:var(--t2);background:var(--y100);padding:12px 14px;line-height:1.7;word-break:keep-all}
+/* LH card selection */
+.lh-sel-lead{font-size:15px;color:var(--t2);line-height:1.8;margin-bottom:20px;word-break:keep-all}
+.lh-sel-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.lh-sel-card{background:var(--s1);border:1.5px solid var(--p300);padding:16px 18px;cursor:pointer;text-align:left;width:100%;font-family:inherit;display:flex;align-items:center;gap:14px;transition:background .15s,border-color .15s}
+.lh-sel-card:hover,.lh-sel-card:focus{background:var(--p100);border-color:var(--p500);outline:none}
+.lh-sel-card:focus-visible{box-shadow:0 0 0 2px var(--p500)}
+.lh-sel-icon{font-size:22px;flex-shrink:0}
+.lh-sel-body{flex:1;min-width:0}
+.lh-sel-name{font-size:15px;font-weight:800;color:var(--p800);letter-spacing:-.01em;margin-bottom:3px}
+.lh-sel-desc{font-size:13px;color:var(--t2);line-height:1.6;word-break:keep-all;margin-bottom:5px}
+.lh-sel-cta{font-size:12px;font-weight:700;color:var(--p600)}
+/* LH detail view */
+.lhd-fin-table{width:100%;border-collapse:collapse;margin-top:4px}
+.lhd-fin-table tr{border-bottom:1px solid var(--s3)}
+.lhd-fin-table td{padding:9px 4px;font-size:14px;vertical-align:top}
+.lhd-fin-table td:first-child{color:var(--t3);font-size:12px;font-weight:600;width:88px;padding-top:11px}
+.lhd-fin-note{font-size:12px;color:var(--t3);margin-top:8px;line-height:1.6}
+.lhd-doc-row{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--s2);cursor:pointer;user-select:none}
+.lhd-doc-row:last-child{border-bottom:none}
+.lhd-doc-check{width:22px;height:22px;border:2px solid var(--p300);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--p700);transition:background .12s,border-color .12s;margin-top:1px}
+.lhd-doc-row.lhd-checked .lhd-doc-check{background:var(--p500);border-color:var(--p500);color:#fff}
+.lhd-doc-info{flex:1;min-width:0}
+.lhd-doc-name{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.lhd-doc-how{font-size:13px;color:var(--t2);margin-bottom:5px}
+.lhd-doc-change{font-size:12px;color:var(--y600);margin-top:4px;line-height:1.6}
+.lhd-nav{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.lhd-btn-sec{background:transparent;color:var(--p700);border:1.5px solid var(--p400);font-family:inherit;font-size:14px;font-weight:700;padding:14px;cursor:pointer;width:100%;text-align:center}
+.lhd-btn-sec:hover{background:var(--p100)}
+/* secondary regional section */
+.rsec-addendum{background:var(--p100);border-left:4px solid var(--p400)}
+.addendum-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p600);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--p300)}
+.addendum-name{font-size:18px;font-weight:900;color:var(--p800);letter-spacing:-.02em;margin-bottom:6px}
+.addendum-summary{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:16px;word-break:keep-all}
+.r-disclaimer{background:var(--y100);border-left:3px solid var(--y600);padding:12px 18px;font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:24px}
+.privacy-note{font-size:12px;color:var(--t3);margin-bottom:10px;line-height:1.6}
+
+/* LH 유형별 모집공고 링크 */
+.lh-sel-item{display:flex;flex-direction:column}
+.lh-sel-ann-link{
+  display:block;font-size:12px;font-weight:700;color:var(--p700);text-decoration:none;
+  padding:8px 14px;border:1px solid var(--p300);border-top:none;
+  background:var(--p100);transition:background .15s;line-height:1.5;word-break:keep-all;
+}
+.lh-sel-ann-link:hover{background:var(--p200)}
+.lh-ann-filter{
+  display:inline-block;font-size:11.5px;color:var(--t3);
+  background:var(--s1);border:1px solid var(--s3);
+  padding:3px 8px;margin-top:4px;line-height:1.5;vertical-align:middle;
+}
+.lh-ann-links{display:flex;flex-direction:column}
+.lh-ann-link-row{padding:12px 0;border-bottom:1px solid var(--s2)}
+.lh-ann-link-row:last-child{border-bottom:none}
+.lh-ann-link-label{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:4px}
+.lh-ann-link-hint{font-size:12px;color:var(--t3);margin-bottom:7px;line-height:1.5;word-break:keep-all}
+.lh-ann-note{font-size:12px;color:var(--t3);margin-top:12px;padding:8px 12px;background:var(--s1);border-left:3px solid var(--s3);line-height:1.6}
+.lh-ann-search-tip{font-size:12px;color:var(--t3);margin-top:5px;line-height:1.5}
+
+/* 실무자 화면 — 정보 현황 테이블 */
+.pro-data-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.pro-data-table th{text-align:left;font-size:11px;font-weight:800;color:var(--t3);letter-spacing:.05em;padding:7px 10px;border-bottom:2px solid var(--s3);white-space:nowrap}
+.pro-data-table td{padding:7px 10px;border-bottom:1px solid var(--s2);color:var(--t2);line-height:1.4;vertical-align:top}
+.pro-data-table tr:last-child td{border-bottom:none}
+.pro-data-stale{color:var(--r600);font-weight:700}
+.pro-update-guide{background:var(--s1);border:1px solid var(--s3);padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.75;color:var(--t2)}
+.pro-update-guide h4{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:8px}
+.pro-update-guide ol{padding-left:18px;margin:0 0 6px}
+.pro-update-guide li{margin-bottom:4px}
+.pro-update-guide code{background:var(--s2);padding:1px 4px;font-family:monospace;font-size:12px;border-radius:2px}
 
 /* match */
 .match-list{display:flex;flex-direction:column;gap:10px}
@@ -434,6 +573,7 @@ body.entry-active{height:auto}
 .dbg-fr{background:var(--y100);color:var(--y600)}
 .d-link{font-size:11px;font-weight:700;color:var(--p600);background:var(--p100);padding:3px 10px;border-radius:0;text-decoration:none;transition:.15s}
 .d-link:hover{background:var(--p300)}
+.d-change{margin-top:6px;font-size:11px;color:var(--r600);line-height:1.5}
 
 /* apply */
 .apply-list{display:flex;flex-direction:column;gap:16px}
@@ -442,6 +582,31 @@ body.entry-active{height:auto}
 .a-text{font-size:17px;color:var(--t2);line-height:1.75}
 .a-link{display:inline-block;margin-top:8px;background:var(--p800);color:#fff;font-size:13px;font-weight:700;padding:8px 18px;border-radius:0;text-decoration:none;transition:.15s}
 .a-link:hover{background:var(--p900)}
+.a-link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.a-link-row .a-link{margin-top:0}
+.a-link-out{background:var(--s0)!important;color:var(--p700)!important;border:1.5px solid var(--p400)!important}
+.a-link-out:hover{background:var(--p100)!important;border-color:var(--p600)!important}
+
+/* apply notice */
+.apply-notice{margin-top:14px;padding:10px 14px;background:var(--y100);font-size:13px;color:var(--y600);line-height:1.6}
+
+/* prep section */
+.prep-list{display:flex;flex-direction:column;gap:10px}
+.prep-item{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--t2);line-height:1.6}
+.prep-icon{font-size:17px;flex-shrink:0;margin-top:1px}
+
+/* term tooltip */
+.term-btn{background:none;border:1px solid var(--t3);color:var(--t3);border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:3px;transition:.15s;padding:0}
+.term-btn:hover{background:var(--p200);border-color:var(--p600);color:var(--p700)}
+.term-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9998}
+.term-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--p400);padding:22px 26px;max-width:min(400px,calc(100vw - 40px));z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.18);line-height:1.75}
+.term-popup-title{font-size:14px;font-weight:900;color:var(--p800);margin-bottom:8px}
+.term-popup-body{font-size:13px;color:var(--t2)}
+.term-popup-close{display:block;margin-top:14px;text-align:right;background:none;border:none;color:var(--p600);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+
+/* E-Q2 choice desc */
+.c-label-wrap{flex:1;display:flex;flex-direction:column;gap:3px;text-align:left}
+.c-desc{font-size:12px;color:var(--t3);font-weight:400;line-height:1.5}
 
 /* source */
 .src-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--t3)}
@@ -992,51 +1157,27 @@ body.entry-active{height:auto}
 .cform-util-btn{flex:1;font-size:13px;font-weight:700;color:var(--p600);background:none;border:1.5px solid var(--p300);padding:10px;cursor:pointer;transition:.15s}
 .cform-util-btn:hover{background:var(--p100)}
 
-/* ════════════════════════════════
-   모집공고 배너 (자동 업데이트 연동)
-════════════════════════════════ */
-.ann-banner{
-  background:var(--p100);border-top:3px solid var(--p400);
-  padding:16px 20px;margin-bottom:20px;
-}
-.ann-banner-title{
-  font-size:11px;font-weight:800;letter-spacing:.08em;
-  color:var(--p600);text-transform:uppercase;margin-bottom:12px;
-  display:flex;align-items:center;gap:8px;
-}
-.ann-banner-title .ann-live-dot{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--g600);animation:blink 1.5s infinite;
-}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.ann-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.ann-scroll::-webkit-scrollbar{height:3px}
-.ann-scroll::-webkit-scrollbar-track{background:var(--p200)}
-.ann-scroll::-webkit-scrollbar-thumb{background:var(--p400)}
-.ann-chip{
-  flex-shrink:0;background:var(--s0);
-  border:1.5px solid var(--p300);
-  padding:10px 14px;min-width:200px;max-width:260px;
-  display:flex;flex-direction:column;gap:4px;
-}
-.ann-chip-new{
-  font-size:9px;font-weight:800;letter-spacing:.06em;
-  color:var(--s0);background:var(--p600);
-  padding:2px 6px;width:fit-content;margin-bottom:2px;
-}
-.ann-chip-name{font-size:13px;font-weight:700;color:var(--t1);line-height:1.3}
-.ann-chip-meta{font-size:11px;color:var(--t3)}
-.ann-chip-link{
-  font-size:11px;font-weight:700;color:var(--p600);
-  text-decoration:none;margin-top:4px;
-}
-.ann-chip-link:hover{color:var(--p800)}
-.ann-banner-empty{font-size:13px;color:var(--t3)}
-.ann-verified-note{
-  font-size:11px;color:var(--t3);margin-top:10px;
-  display:flex;align-items:center;gap:4px;
-}
-.ann-last-updated{font-size:11px;color:var(--t3);margin-top:6px}
+/* ── PRO SCREEN ── */
+#pro-screen{background:var(--s0);overflow-y:auto;display:none;flex-direction:column;align-items:stretch;padding:0}
+#pro-screen.active{display:flex}
+.pro-body{max-width:680px;width:100%;margin:0 auto;padding:48px 24px 60px;box-sizing:border-box}
+.pro-hero{padding:0 0 40px;border-bottom:2px solid var(--s2);margin-bottom:40px}
+.pro-title{font-size:clamp(28px,5vw,42px);font-weight:900;color:var(--t1);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.pro-desc{font-size:15px;color:var(--t2);line-height:1.9}
+.pro-section{margin-bottom:36px}
+.pro-section-report{background:var(--y100);padding:24px;border-left:4px solid var(--y600);box-sizing:border-box}
+.pro-sec-h{font-size:16px;font-weight:800;color:var(--t1);margin:0 0 10px;letter-spacing:-.01em}
+.pro-sec-p{font-size:14px;color:var(--t2);line-height:1.85;margin:0 0 12px}
+.pro-notice{background:var(--y100);border-left:3px solid var(--y600);padding:12px 16px;font-size:13px;color:var(--t2);line-height:1.7;margin-top:12px}
+.pro-list{font-size:14px;color:var(--t2);line-height:1.85;margin:0;padding-left:20px}
+.pro-list li{margin-bottom:4px}
+.pro-report-wrap{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pro-report-badge{font-size:11px;font-weight:800;background:var(--y600);color:#fff;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pro-report-note{font-size:13px;color:var(--t2)}
+.pro-report-link{display:inline-block;font-size:14px;font-weight:700;color:var(--p800);text-decoration:underline;text-underline-offset:3px}
+.pro-contact-btn{font-size:15px;font-weight:800;background:var(--p800);color:#fff;padding:14px 28px;border:none;cursor:pointer;transition:.15s;letter-spacing:-.01em}
+.pro-contact-btn:hover{background:var(--p900)}
+@media(max-width:767px){.pro-body{padding:32px 20px 48px}}
 </style>
 </head>
 <body class="entry-active">
@@ -1045,15 +1186,11 @@ body.entry-active{height:auto}
 <nav id="gnav" class="gnav-purple">
   <div class="gnav-inner">
     <div class="gnav-links">
-      <button class="gnav-link" onclick="showTeam()">그린팀</button>
+      <button class="gnav-link" onclick="showPro()">실무자이신가요?</button>
       <span class="gnav-sep"></span>
-      <div class="gnav-dropdown">
-        <button class="gnav-link">도움 정보 ▾</button>
-        <div class="gnav-drop-menu">
-          <button onclick="showExtra()">추가 지원 제도</button>
-          <button onclick="startEmergency()">긴급 주거 안내</button>
-        </div>
-      </div>
+      <button class="gnav-link" onclick="startEmergency()">오늘 밤 잘 곳이 없어요</button>
+      <span class="gnav-sep"></span>
+      <button class="gnav-link" onclick="showExtra()">추가 지원 제도</button>
       <span class="gnav-sep"></span>
       <button class="gnav-link" onclick="showContact()">Contact</button>
     </div>
@@ -1066,7 +1203,6 @@ body.entry-active{height:auto}
   <div id="cv-track">
     <div id="cv-stage">
       <div class="cv-content">
-        <div id="cv-en-title">2026 SUNNY SCHOLAR GREEN</div>
         <div id="cv-book-perspective">
           <div id="cv-book">
             <div class="cv-book-spine"></div>
@@ -1080,37 +1216,38 @@ body.entry-active{height:auto}
         </div>
         <div class="cv-desc-wrap">
           <div id="cv-desc-text">
-            <p>주거 지원 제도가 있어도, 나에게 맞는 정보를 찾는 일은 쉽지 않습니다.</p>
-            <p>집, ZIP은 복잡한 행정 용어 대신 지금의 상황을 묻는 쉬운 질문에서 시작합니다.</p>
-            <p>답변을 따라 흩어진 주거 지원 정보를 좁혀 가며, 자신에게 맞는 제도를 살펴보세요.</p>
-            <p>정보를 찾는 막막함이 필요한 지원에 닿는 첫걸음이 되도록, 그린 팀이 연결합니다.</p>
+            <p>지금 지내는 곳과 내 상황에 대한 질문에 답해 보세요.</p>
+            <p>내가 받을 수 있는 주거 지원에는 무엇이 있는지 알아볼 수 있어요.</p>
+            <p>지원받는 데 필요한 조건과 신청 방법도 확인할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="cv-btn-row">
+          <button class="cv-btn-primary" onclick="startTree()">🏠 내게 맞는 주거 지원 찾기 →</button>
+        </div>
+        <div class="cv-notices">
+          <div class="cv-notice-block">
+            <span class="cv-notice-label">신청 가능성 안내</span>
+            <span class="cv-notice-text">이 결과는 신청할 수 있는 지원을 알아보기 위한 안내예요. 최종 선정 여부는 해당 기관에서 확인해야 해요.</span>
+          </div>
+          <div class="cv-notice-block">
+            <span class="cv-notice-label">개인정보 안내</span>
+            <span class="cv-notice-big">응답은 저장되지 않아요.</span>
+            <span class="cv-notice-text">답변은 현재 질문 흐름에만 쓰이고, 초기화하거나 새로고침하면 사라져요.</span>
           </div>
         </div>
       </div>
+      <div class="cv-team-credit">SK행복나눔재단의 Sunny Scholar 프로그램에 참여한 그린팀이 가정 밖 청소년의 일상생활을 연구하며, 필요한 주거 지원을 쉽게 알아볼 수 있도록 만들었어요.</div>
       <nav class="cv-bottom-nav" aria-label="보조 메뉴">
-        <button class="cv-bnav-link" onclick="showTeam()">그린팀</button>
+        <button class="cv-bnav-link cv-bnav-pro" onclick="showPro()">실무자이신가요?</button>
         <span class="cv-bnav-sep"></span>
-        <div class="cv-bnav-dropdown">
-          <button class="cv-bnav-link" aria-expanded="false" aria-haspopup="true">도움 정보 ▴</button>
-          <div class="cv-bnav-drop-menu" role="menu">
-            <div class="cv-bnav-drop-menu-inner">
-              <button onclick="showExtra()" role="menuitem">추가 지원 제도</button>
-              <button onclick="startEmergency()" role="menuitem">긴급 주거 안내</button>
-            </div>
-          </div>
-        </div>
+        <button class="cv-bnav-link" onclick="startEmergency()">오늘 밤 잘 곳이 없어요</button>
+        <span class="cv-bnav-sep"></span>
+        <button class="cv-bnav-link" onclick="showExtra()">추가 지원 제도</button>
         <span class="cv-bnav-sep"></span>
         <button class="cv-bnav-link" onclick="showContact()">Contact</button>
       </nav>
     </div>
   </div>
-  <!-- ── INTRO SCROLL ── -->
-  <section id="intro-scroll">
-    <div class="intro-inner">
-      <p id="intro-text"></p>
-      <button class="intro-cta" onclick="startTree()">내게 맞는 주거 지원 찾기 →</button>
-    </div>
-  </section>
 </div>
 
 <!-- ── TREE ── -->
@@ -1198,17 +1335,11 @@ body.entry-active{height:auto}
       <button class="ta-nav-logo" onclick="showEntry()">Zip,집</button>
     </div>
     <div class="ta-nav-center">
-      <button class="ta-nav-link" onclick="showTeam()">그린팀</button>
+      <button class="ta-nav-link" onclick="showPro()">실무자이신가요?</button>
       <span class="ta-nav-sep"></span>
-      <div class="ta-nav-dropdown">
-        <button class="ta-nav-link" aria-expanded="false" aria-haspopup="true">도움 정보 ▾</button>
-        <div class="ta-nav-drop-menu" role="menu">
-          <div class="ta-nav-drop-menu-inner">
-            <button onclick="showExtra()" role="menuitem">추가 지원 제도</button>
-            <button onclick="startEmergency()" role="menuitem">긴급 주거 안내</button>
-          </div>
-        </div>
-      </div>
+      <button class="ta-nav-link" onclick="startEmergency()">오늘 밤 잘 곳이 없어요</button>
+      <span class="ta-nav-sep"></span>
+      <button class="ta-nav-link" onclick="showExtra()">추가 지원 제도</button>
       <span class="ta-nav-sep"></span>
       <button class="ta-nav-link" onclick="showContact()">Contact</button>
     </div>
@@ -1227,7 +1358,7 @@ body.entry-active{height:auto}
     <!-- 그린팀 활동 사진 -->
     <div class="ta-img-wide ta-chapter">
       <p class="ta-kicker" style="margin-bottom:14px">그린팀 활동</p>
-      <img src="팀소개칸 3.jpg" alt="그린팀 활동">
+      <img src="팀소개칸%203.jpg" alt="그린팀 활동">
     </div>
     <hr class="ta-divider">
 
@@ -1289,7 +1420,7 @@ body.entry-active{height:auto}
     <!-- Insight Day 발표 사진 -->
     <div class="ta-img-wide ta-chapter">
       <p class="ta-kicker" style="margin-bottom:14px">그린팀 Insight Day 발표</p>
-      <img src="집 모양 사진.jpeg" alt="그린팀 Insight Day 발표">
+      <img src="집%20모양%20사진.jpeg" alt="그린팀 Insight Day 발표">
       <p class="ta-img-cap">그린 팀 Insight Day 발표 현장</p>
     </div>
 
@@ -1307,17 +1438,11 @@ body.entry-active{height:auto}
       <button class="ta-nav-logo" onclick="showEntry()">Zip,집</button>
     </div>
     <div class="ta-nav-center">
-      <button class="ta-nav-link" onclick="showTeam()">그린팀</button>
+      <button class="ta-nav-link" onclick="showPro()">실무자이신가요?</button>
       <span class="ta-nav-sep"></span>
-      <div class="ta-nav-dropdown">
-        <button class="ta-nav-link" aria-expanded="false" aria-haspopup="true">도움 정보 ▾</button>
-        <div class="ta-nav-drop-menu" role="menu">
-          <div class="ta-nav-drop-menu-inner">
-            <button onclick="showExtra()" role="menuitem">추가 지원 제도</button>
-            <button onclick="startEmergency()" role="menuitem">긴급 주거 안내</button>
-          </div>
-        </div>
-      </div>
+      <button class="ta-nav-link" onclick="startEmergency()">오늘 밤 잘 곳이 없어요</button>
+      <span class="ta-nav-sep"></span>
+      <button class="ta-nav-link" onclick="showExtra()">추가 지원 제도</button>
       <span class="ta-nav-sep"></span>
       <button class="ta-nav-link" onclick="showContact()">Contact</button>
     </div>
@@ -1351,7 +1476,108 @@ body.entry-active{height:auto}
   </div>
 </div>
 
+<!-- ── PRO (실무자 안내) ── -->
+<div id="pro-screen" class="screen">
+  <div class="ta-nav">
+    <div class="ta-nav-left">
+      <button class="ta-nav-logo" onclick="showEntry()">Zip,집</button>
+    </div>
+    <div class="ta-nav-center">
+      <button class="ta-nav-link" onclick="showPro()">실무자이신가요?</button>
+      <span class="ta-nav-sep"></span>
+      <button class="ta-nav-link" onclick="startEmergency()">오늘 밤 잘 곳이 없어요</button>
+      <span class="ta-nav-sep"></span>
+      <button class="ta-nav-link" onclick="showExtra()">추가 지원 제도</button>
+      <span class="ta-nav-sep"></span>
+      <button class="ta-nav-link" onclick="showContact()">Contact</button>
+    </div>
+    <div class="ta-nav-right">
+      <button class="ta-nav-cta" onclick="startTree()">지원제도 찾기 →</button>
+    </div>
+  </div>
+  <div class="pro-body">
+    <div class="pro-hero">
+      <div class="pro-title">실무자를 위한 안내</div>
+      <div class="pro-desc">청소년 관련 기관 실무자, 연구자, 협업 파트너를 위한 정보입니다.</div>
+    </div>
+
+    <div class="pro-section">
+      <h2 class="pro-sec-h">이 도구는 무엇인가요?</h2>
+      <p class="pro-sec-p">Zip.집은 가정 밖 청소년이 자신에게 맞는 주거 지원 제도를 스스로 탐색할 수 있도록 만든 무료 웹 가이드입니다. SK행복나눔재단 Sunny Scholar 그린팀이 2026 Sunny Scholar Green 가이드를 바탕으로 개발했습니다.</p>
+      <div class="pro-notice">⚠️ 이 가이드는 가정 밖 청소년이 주거 지원 정보를 탐색하도록 돕는 보조 도구입니다. 담긴 내용은 공식 인증이 아니며, 최종 자격 여부 및 신청 조건은 반드시 해당 기관에서 직접 확인해야 합니다.</div>
+    </div>
+
+    <div class="pro-section">
+      <h2 class="pro-sec-h">실무자가 활용하는 방법</h2>
+      <ul class="pro-list">
+        <li>당사자와 화면을 함께 보며 질문에 같이 답할 수 있어요.</li>
+        <li>결과 화면의 서류 체크리스트를 인쇄하거나 저장해 상담 자료로 활용할 수 있어요.</li>
+        <li>14개 주거 지원 제도의 자격·서류·신청 절차를 한눈에 파악하는 참고 자료로 쓸 수 있어요.</li>
+      </ul>
+    </div>
+
+    <div class="pro-section pro-section-report">
+      <h2 class="pro-sec-h">🏠 쉼터 입소 가능 여부 제보</h2>
+      <p class="pro-sec-p">현재 입소 가능한 쉼터 정보를 알고 계신다면 알려주세요. 그린팀이 검토 후 가이드에 반영할 수 있습니다.</p>
+      <div class="pro-report-wrap">
+        <span class="pro-report-badge">준비 중</span>
+        <span class="pro-report-note">제보 양식을 준비하고 있어요. 현재는 이메일로 보내주세요.</span>
+      </div>
+      <a class="pro-report-link" href="mailto:green2sunny@gmail.com?subject=[집, ZIP] 쉼터 입소 가능 여부 제보">이메일로 제보하기 →</a>
+    </div>
+
+    <div class="pro-section">
+      <h2 class="pro-sec-h">📊 정보 현황 및 업데이트 안내</h2>
+      <p class="pro-sec-p">가이드에 수록된 모든 정보는 수동으로 관리됩니다. 자동 수집 기능은 없어요. 공식 발표와 내용이 다를 경우 오류를 제보해 주세요.</p>
+      <div class="pro-notice">⚠️ <strong>수집 시도일 ≠ 정보 확인일</strong> — 아래 "마지막 확인"은 담당자가 공식 사이트에서 직접 내용을 확인한 날짜입니다. 그 이후 정책이 변경되었을 수 있어요.</div>
+      <table class="pro-data-table">
+        <thead><tr><th>제도명</th><th>출처</th><th>마지막 확인</th></tr></thead>
+        <tbody id="pro-data-tbody"></tbody>
+      </table>
+      <div class="pro-update-guide">
+        <h4>수동 업데이트 방법</h4>
+        <ol>
+          <li>LH청약플러스, 여성가족부, GH·SH 공식 사이트에서 변경 내용을 확인해요.</li>
+          <li><code>index.html</code> 파일 하단 <code>const P = {</code> 블록에서 해당 제도의 조건·금액·서류를 수정해요.</li>
+          <li>같은 제도의 <code>verified: 'YYYY.MM'</code>을 확인한 날짜로 업데이트해요.</li>
+          <li>이전 버전은 git history 또는 파일 백업으로 보관해요.</li>
+        </ol>
+        <p>⚙️ <strong>자동화가 필요하다면:</strong> 현재 이 가이드는 정적 HTML만으로 운영되어 자동 수집이 불가해요. GitHub Actions + Python/Node.js 스크립트로 공식 RSS·공고 목록을 주기적으로 확인하고 관리자에게 이메일로 알리는 구조가 필요해요. 이용자 질문 답변은 어떤 외부 시스템에도 전송되지 않아요.</p>
+      </div>
+    </div>
+
+    <div class="pro-section">
+      <h2 class="pro-sec-h">협업 및 문의</h2>
+      <p class="pro-sec-p">자료 활용, 협업, 오류 제보 등의 문의는 아래로 연락주세요.</p>
+      <button class="pro-contact-btn" onclick="showContact()">문의 메일 보내기 →</button>
+    </div>
+
+    <div style="text-align:center;padding:40px 0 0">
+      <button class="ta-back" style="font-size:14px;padding:12px 24px;border:1.5px solid rgba(50,23,77,.25);color:#32174D" onclick="showEntry()">← 홈으로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
 <script>
+// ── TERMS ─────────────────────────────────────────────────────────────
+const TERMS = {
+  '무주택자':'본인 포함 주민등록 세대원 전원이 집(주택)을 소유하지 않아야 해요. 가족과 따로 살더라도 주민등록 기준으로 판단하며, 주민센터에서 확인해줘요.',
+  '퇴소 5년':'퇴소 5년 이내 계산 시 군 복무 기간은 제외될 수 있어요. 미성년자(만 19세 미만)의 경우 단독 신청 가능 여부를 LH(1600-1004) 또는 1388에 먼저 확인해 주세요. 적용 여부와 세부 기준은 해당 기관에서 직접 확인해 주세요.',
+  '임대보증금':'집을 임대할 때 임대인에게 맡기는 돈이에요. 계약이 끝나면 돌려받아요. LH 임대주택의 경우 보통 100만원이에요. 신청 자격이 아니라 계약할 때 필요한 돈이에요.',
+  '전세임대':'LH가 집주인과 전세 계약을 맺고, 그 집을 다시 나에게 저렴하게 임대해주는 방식이에요. 내가 원하는 집을 직접 구해서 LH에 신청하면 돼요. 월 납부금은 전세금에 대한 낮은 이자만 내요.',
+  '입·퇴소확인서':'쉼터에 입소하고 퇴소한 사실을 증명하는 서류예요. 1388 홈페이지(www.1388.go.kr)에서 온라인으로 발급받을 수 있어요.',
+  '추천서':'쉼터·자립지원관이 발급하는 서류로, 공공임대 신청을 추천한다는 내용이에요. 쉼터 이용 1년 미만이면 추천위원회를 거쳐야 해요. 청소년복지시설을 1년 이상 이용한 대상자는 필수 제출 서류에서 추천서가 제외될 수 있어요. 적용 여부와 필요한 서류는 신청 전에 해당 기관에 확인해 주세요.'
+};
+function showTerm(key){
+  const def=TERMS[key];if(!def)return;
+  const ov=document.createElement('div');ov.className='term-overlay';
+  const pop=document.createElement('div');pop.className='term-popup';
+  pop.innerHTML=`<div class="term-popup-title">${key}</div><div class="term-popup-body">${def}</div><button class="term-popup-close" onclick="this.closest('.term-popup').remove();document.querySelector('.term-overlay').remove()">닫기 ✕</button>`;
+  ov.onclick=()=>{pop.remove();ov.remove()};
+  document.body.appendChild(ov);
+  document.body.appendChild(pop);
+}
+
 // ── DATA ──────────────────────────────────────────────────────────────
 const P = {
   '일시 청소년 쉼터': {
@@ -1392,15 +1618,18 @@ const P = {
     fin:{deposit:'당장 필요 없음',monthly:'자립지원관 내 생활',duration:'추천서 발급까지',region:'전국'},
     apply:[
       {text:'1388 또는 마지막 이용 쉼터에 연락해서 자립지원관 연계를 요청하세요.',link:null},
-      {text:'자립지원관을 통해 공공임대 추천서를 발급받은 후, LH 유스타트로 신청하세요.',link:{label:'LH 청약센터',url:'https://apply.lh.or.kr'}}
+      {text:'자립지원관을 통해 공공임대 추천서를 발급받은 후, LH 유스타트로 신청하세요.',links:[
+        {label:'LH 청약센터',url:'https://apply.lh.or.kr'},
+        {label:'내 근처 자립지원관 알아보기',url:'https://www.1388.go.kr/sfi/YTOSP_SC_SFI_01',cls:'a-link-out'}
+      ]}
     ],
     docs:[],source:'여성가족부',verified:'2024.11',
     note:'자립지원관에서 공공임대 추천서를 받은 뒤, 보증금 100만원을 마련하면 LH 유스타트 신청이 가능해요.'
   },
   '소년소녀가정 전세임대': {
     cat:'LH 주거 지원',emoji:'🏠',
-    summary:'만 20세 이하 가정 밖 청소년 전용. 임대료·보증금 모두 0원.',
-    fin:{deposit:'없음 (0원)',monthly:'0원 (만 20세까지)',duration:'만 20세까지 무료, 이후 2년마다 재계약 최대 30년',region:'전국'},
+    summary:'만 20세 이하 가정 밖 청소년 전용. 월 임대료 0원(만 20세까지). 보증금은 기관 확인 중.',
+    fin:{deposit:'기관 확인 중 (없음 또는 100만원)',monthly:'0원 (만 20세까지)',duration:'2년 단위 계약, 최대 14회 재계약 (최장 30년)',region:'전국'},
     apply:[
       {text:'LH 유스타트 앱을 다운로드하고 회원가입해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
       {text:'앱 내에서 소년소녀가정 전세임대를 검색해 신청해요.',link:null},
@@ -1411,84 +1640,95 @@ const P = {
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'LH 한국토지주택공사',verified:'2024.11',
+    source:'LH 한국토지주택공사',verified:'2026.12',
+    note:'무주택 세대구성원이어야 해요. 보증금 금액(없음 또는 100만원)은 기관에 확인 중이에요. LH에 직접 문의하세요.',
     comparePeers:['청년 전세임대 단독형','LH 매입임대(가정 밖 청소년)']
   },
   '청년 전세임대 단독형': {
     cat:'LH 주거 지원',emoji:'🔑',
-    summary:'혼자 살 때. 내가 원하는 집을 LH가 전세 계약해서 재임대. 만 22세까지 월세 0원.',
-    fin:{deposit:'100만원',monthly:'0원 (만 22세까지) / 이후 낮은 이자',duration:'만 20세까지 + 2년마다 재계약, 최대 30년',region:'서울·경기 외 전국'},
+    summary:'혼자 살 때. 내가 원하는 집을 LH가 전세 계약해서 재임대. 쉼터 퇴소 청소년도 적용. 만 22세까지 월 납부금 0원.',
+    fin:{deposit:'100만원',monthly:'0원 (만 22세까지) / 이후 전세금의 낮은 이자',duration:'2년마다 재계약, 최대 30년',region:'서울·경기 외 전국'},
     apply:[
-      {text:'LH 유스타트 앱을 다운로드하고 회원가입해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
-      {text:'앱 내에서 청년전세임대 단독형을 검색해 신청해요.',link:null},
-      {text:'입·퇴소확인서와 공공임대 추천서를 모두 준비한 뒤 신청하세요.',link:null}
+      {text:'서류(입·퇴소확인서, 공공임대 추천서 등)를 먼저 준비해요.',link:null},
+      {text:'살고 싶은 집을 직접 구해요 (부동산 앱, 발품 등).',link:null},
+      {text:'LH 청약센터에 접속 → [유스타트] → 청년전세임대 단독형으로 신청해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
+      {text:'LH 담당자가 집을 확인한 뒤 집주인과 전세 계약을 맺어줘요.',link:null},
+      {text:'궁금한 점은 LH 콜센터(1600-1004)에 문의하세요.',link:null}
     ],
     docs:[
       {name:'입·퇴소확인서',how:'마지막 이용 쉼터 또는 1388 홈페이지',online:true,cost:'무료',link:'https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01'},
-      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null},
+      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null,change:'청소년복지시설을 1년 이상 이용한 대상자는 추천서 제출이 제외될 수 있어요. 적용 여부는 해당 기관에 확인해 주세요.'},
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'LH 한국토지주택공사',verified:'2024.11',
+    source:'LH 한국토지주택공사',verified:'2026.12',
+    note:'무주택 세대구성원이어야 해요. 내가 원하는 집을 직접 찾아서 LH에 신청하면 돼요.',
     comparePeers:['LH 매입임대(가정 밖 청소년)','LH 건설임대(가정 밖 청소년)','청년 전세임대 셰어형']
   },
   '청년 전세임대 셰어형': {
     cat:'LH 주거 지원',emoji:'👥',
-    summary:'동성 친구·형제자매와 함께 살 때. 보증금 없음. 만 22세까지 월세 0원.',
-    fin:{deposit:'없음 (0원)',monthly:'0원 (만 22세까지)',duration:'만 20세까지 + 2년마다 재계약, 최대 30년',region:'서울·경기 외 전국'},
+    summary:'동성 친구·형제자매와 함께 살 때. 만 22세까지 월 납부금 0원. 보증금은 기관 확인 중.',
+    fin:{deposit:'기관 확인 중 (없음 또는 100만원)',monthly:'0원 (만 22세까지)',duration:'2년마다 재계약, 최대 30년',region:'서울·경기 외 전국'},
     apply:[
       {text:'LH 유스타트 앱을 다운로드하고 회원가입해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
       {text:'앱 내에서 청년전세임대 셰어형을 검색해 신청해요.',link:null}
     ],
     docs:[
       {name:'입·퇴소확인서',how:'마지막 이용 쉼터 또는 1388 홈페이지',online:true,cost:'무료',link:'https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01'},
-      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null},
+      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null,change:'청소년복지시설을 1년 이상 이용한 대상자는 추천서 제출이 제외될 수 있어요. 적용 여부는 해당 기관에 확인해 주세요.'},
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'LH 한국토지주택공사',verified:'2024.11',
-    note:'동성 친구 또는 형제·자매·남매만 가능해요. 2인 이상이어야 해요.',
+    source:'LH 한국토지주택공사',verified:'2026.12',
+    note:'무주택 세대구성원이어야 해요. 동성 친구 또는 형제·자매·남매만 가능해요 (2인 이상). 보증금 금액은 LH에 직접 확인하세요.',
     comparePeers:['청년 전세임대 단독형','LH 매입임대(가정 밖 청소년)','LH 건설임대(가정 밖 청소년)']
   },
   'LH 매입임대(가정 밖 청소년)': {
     cat:'LH 주거 지원',emoji:'🏘️',
-    summary:'LH 소유 빌라·오피스텔. 상권 좋고 기본 옵션 있는 경우 많음. 월세 예상 가능.',
-    fin:{deposit:'100만원',monthly:'시세의 30~50% (예상 가능한 정해진 금액)',duration:'2년 계약 + 반복 연장',region:'전국'},
+    summary:'LH 소유 다가구·다세대·원룸·오피스텔 등 기존 주택. 기본 옵션 갖춰진 경우 많음. 월세 금액이 정해져 예측 가능.',
+    fin:{deposit:'100만원',monthly:'시세의 30~50% (정해진 금액)',duration:'최초 2년, 재계약 시 최장 20년',region:'전국'},
     apply:[
-      {text:'LH 유스타트 앱을 다운로드하고 회원가입해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
-      {text:'앱 내에서 매입임대(가정 밖 청소년)를 신청해요.',link:null}
+      {text:'서류(입·퇴소확인서, 공공임대 추천서 등)를 먼저 준비해요.',link:null},
+      {text:'LH 청약센터에 접속해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
+      {text:'로그인 → 상단 [청약신청] → [유스타트] → 가정 밖 청소년 매입임대를 선택해 신청해요.',link:null},
+      {text:'합격 통보를 받은 뒤 LH 담당자와 함께 주택을 살펴보고 계약해요.',link:null},
+      {text:'궁금한 점은 LH 콜센터(1600-1004)에 문의하세요.',link:null}
     ],
     docs:[
       {name:'입·퇴소확인서',how:'마지막 이용 쉼터 또는 1388 홈페이지',online:true,cost:'무료',link:'https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01'},
-      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null},
+      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null,change:'청소년복지시설을 1년 이상 이용한 대상자는 추천서 제출이 제외될 수 있어요. 적용 여부는 해당 기관에 확인해 주세요.'},
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'LH 한국토지주택공사',verified:'2024.11',
+    source:'LH 한국토지주택공사',verified:'2026.12',
+    note:'무주택 세대구성원이어야 해요. 가정 밖 청소년 자격은 해당 기간에만 적용돼요.',
     comparePeers:['청년 전세임대 단독형','LH 건설임대(가정 밖 청소년)','청년 전세임대 셰어형']
   },
   'LH 건설임대(가정 밖 청소년)': {
     cat:'LH 주거 지원',emoji:'🏢',
-    summary:'LH 소유 아파트. 한 곳에서 오래 안정적으로 거주. 단, 1회만 입주 가능.',
-    fin:{deposit:'100만원',monthly:'시세의 30~50%',duration:'최대 10년 (2년마다 재계약)',region:'전국'},
+    summary:'LH가 직접 건설한 공공주택(행복주택·국민임대·영구임대 등 유형별 상이). 한 곳에서 오래 안정적으로 거주. 단, 1회만 입주 가능.',
+    fin:{deposit:'100만원',monthly:'시세의 30~50%',duration:'유형별 상이: 행복주택 최대 20년, 국민·통합공공임대 최장 30년, 영구임대 최장 50년',region:'전국'},
     apply:[
-      {text:'LH 유스타트 앱을 다운로드하고 회원가입해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
-      {text:'앱 내에서 건설임대(가정 밖 청소년)를 신청해요.',link:null}
+      {text:'서류(입·퇴소확인서, 공공임대 추천서 등)를 먼저 준비해요.',link:null},
+      {text:'LH 청약센터에 접속해요.',link:{label:'LH 청약센터 바로가기',url:'https://apply.lh.or.kr'}},
+      {text:'로그인 → 상단 [청약신청] → [유스타트] → 가정 밖 청소년 건설임대를 선택해 신청해요.',link:null},
+      {text:'합격 후 LH 담당자가 연락하면 계약을 진행해요.',link:null},
+      {text:'궁금한 점은 LH 콜센터(1600-1004)에 문의하세요.',link:null}
     ],
     docs:[
       {name:'입·퇴소확인서',how:'마지막 이용 쉼터 또는 1388 홈페이지',online:true,cost:'무료',link:'https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01'},
-      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null},
+      {name:'공공임대 추천서',how:'마지막 이용 쉼터 또는 청소년 자립지원관',online:false,cost:'무료',link:null,change:'청소년복지시설을 1년 이상 이용한 대상자는 추천서 제출이 제외될 수 있어요. 적용 여부는 해당 기관에 확인해 주세요.'},
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'LH 한국토지주택공사',verified:'2024.11',
-    note:'가정 밖 청소년 자격으로 1회만 입주 가능해요.',
+    source:'LH 한국토지주택공사',verified:'2026.12',
+    note:'무주택 세대구성원이어야 해요. 가정 밖 청소년 자격으로 1회만 입주 가능해요. 거주 가능 기간은 신청 시 공고문에서 확인하세요.',
     comparePeers:['청년 전세임대 단독형','LH 매입임대(가정 밖 청소년)','청년 전세임대 셰어형']
   },
   'GH 행복주택·매입·전세임대': {
     cat:'경기도 주거 지원',emoji:'🏙️',
     summary:'경기도 거주 희망자. GH에서 행복주택·매입임대·전세임대 모두 신청 가능.',
-    fin:{deposit:'유형별 상이 (600만원 이상 필요할 수 있음)',monthly:'시세 이하',duration:'유형별 상이',region:'경기도'},
+    fin:{deposit:'유형별 상이 (기존주택 전세임대: 전세금의 5% 본인 부담)',monthly:'시세 이하',duration:'유형별 상이',region:'경기도'},
     apply:[
       {text:'GH(경기주택도시공사) 홈페이지에서 모집 공고를 확인하세요.',link:{label:'GH 홈페이지',url:'https://www.gh.or.kr'}},
       {text:'LH 유스타트를 통해서도 신청 가능해요.',link:{label:'LH 청약센터',url:'https://apply.lh.or.kr'}}
@@ -1498,22 +1738,26 @@ const P = {
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'GH 경기주택도시공사',verified:'2024.11',
-    note:'GH는 경기도 내에 있는 집만 있어요. 600만원이 필요할 수 있으니 사전에 확인하세요.'
+    source:'GH 경기주택도시공사',verified:'2026.12',
+    note:'GH는 경기도 내 주택만 있어요. 기존주택 전세임대는 전세보증금의 5%를 직접 내야 해요(예: 전세금 1억 → 500만원). 유형별로 금액이 다르니 사전에 GH(031-250-8500)에 확인하세요.',
+    comparePeers:['청년 전세임대 단독형','LH 매입임대(가정 밖 청소년)','LH 건설임대(가정 밖 청소년)']
   },
   'SH 임대주택': {
     cat:'서울시 주거 지원',emoji:'🏙️',
-    summary:'서울 거주 희망자. 서울에 1년 이상 거주 이력 있으면 가산점 혜택.',
+    summary:'서울 거주 희망자. 상시 모집이 아니므로 공고가 날 때 신청해야 해요. 가정 밖 청소년은 청년 매입임대 우선공급 대상이 될 수 있어요.',
     fin:{deposit:'유형별 상이',monthly:'시세 이하',duration:'유형별 상이',region:'서울'},
     apply:[
-      {text:'SH(서울주택도시공사) 청약플러스 앱 또는 홈페이지에서 모집 공고를 확인하세요.',link:{label:'SH 청약플러스',url:'https://www.i-sh.co.kr'}}
+      {text:'SH(서울주택도시공사) 홈페이지에서 최신 모집 공고를 확인하세요. 상시 모집이 아니에요.',link:{label:'SH 서울주택도시공사',url:'https://www.i-sh.co.kr'}},
+      {text:'청약 신청은 SH 청약신청 시스템에서 가능해요.',link:{label:'SH 청약신청',url:'https://apply.i-sh.co.kr'}},
+      {text:'궁금한 점은 SH 콜센터(02-2600-3500)에 문의하세요.',link:null}
     ],
     docs:[
       {name:'입·퇴소확인서',how:'마지막 이용 쉼터 또는 1388 홈페이지',online:true,cost:'무료',link:'https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01'},
       {name:'주민등록등본',how:'정부24에서 발급',online:true,cost:'무료',link:'https://www.gov.kr'},
       {name:'가족관계증명서',how:'대법원 전자가족관계등록시스템',online:true,cost:'무료',link:'https://efamily.scourt.go.kr'}
     ],
-    source:'SH 서울주택도시공사',verified:'2024.11'
+    source:'SH 서울주택도시공사',verified:'2026.12',
+    note:'서울에 1년 이상 거주 이력이 있으면 가산점을 받을 수 있어요. 공고마다 조건이 다르니 모집 공고문을 꼭 확인하세요.'
   },
   'LH 주거취약계층 전세임대': {
     cat:'주거취약계층 지원',emoji:'🏚️',
@@ -1538,11 +1782,11 @@ const COMPARE_DATA = {
   keys:['보증금','월 부담','거주 기간','지역'],
   progs:{
     '청년 전세임대 단독형':        ['100만원','만22세까지 0원','최대 30년','서울·경기 외'],
-    '청년 전세임대 셰어형':        ['없음','만22세까지 0원','최대 30년','서울·경기 외'],
-    'LH 매입임대(가정 밖 청소년)': ['100만원','정해진 월세','2년+연장','전국'],
-    'LH 건설임대(가정 밖 청소년)': ['100만원','정해진 월세','최대 10년','전국'],
-    '소년소녀가정 전세임대':        ['없음','만20세까지 0원','최대 30년','전국'],
-    'GH 행복주택·매입·전세임대':   ['600만원~','시세 이하','유형별 상이','경기도'],
+    '청년 전세임대 셰어형':        ['확인 중','만22세까지 0원','최대 30년','서울·경기 외'],
+    'LH 매입임대(가정 밖 청소년)': ['100만원','정해진 월세','최장 20년','전국'],
+    'LH 건설임대(가정 밖 청소년)': ['100만원','정해진 월세','유형별 최장 50년','전국'],
+    '소년소녀가정 전세임대':        ['확인 중','만20세까지 0원','최대 30년','전국'],
+    'GH 행복주택·매입·전세임대':   ['유형별 상이','시세 이하','유형별 상이','경기도'],
     'SH 임대주택':                 ['유형별 상이','시세 이하','유형별 상이','서울'],
     '일시 청소년 쉼터':            ['없음','무료','7일 이내','전국'],
     '단기 청소년 쉼터':            ['없음','무료','최대 24개월','전국'],
@@ -1553,9 +1797,13 @@ const COMPARE_DATA = {
 const Q = {
   'A-Q1':{
     group:'A. 내 상황 파악',stepPct:5,
-    q:'지금 나를 보호해줄 사람이나 장소가 없나요?',
-    note:'가정 내 갈등·학대·폭력·방임이 있거나, 아직 집에 있더라도 위험하다면 해당해요.',
-    yes:{next:'A-Q2'},no:{end:'a1_no'}
+    q:'지금 나의 상황은 어떤가요?',
+    note:'가정 내 갈등·학대·폭력·방임이 있거나, 아직 집에 있더라도 위험하다면 첫 번째를 선택하세요.',
+    multi:[
+      {icon:'🚨',label:'보호해 줄 사람이나 장소가 없어요',desc:'가정 내 갈등·학대·폭력·방임, 또는 쉼터 퇴소 예정인 경우 포함',val:'no_shelter',next:'A-Q2'},
+      {icon:'🏠',label:'지금 청소년복지시설(쉼터·자립지원관 등)에서 보호받고 있어요',desc:'앞으로의 주거를 미리 알아보고 싶어요',val:'in_facility',next:'A-Q2'},
+      {icon:'🏡',label:'지금은 집이 있어요',desc:'가족·친척 등과 함께 있거나, 돌아갈 곳이 있어요',val:'has_home',next:'A-HOME1'}
+    ]
   },
   'A-Q2':{
     group:'A. 내 상황 파악',stepPct:15,
@@ -1567,27 +1815,91 @@ const Q = {
     group:'A. 내 상황 파악',stepPct:25,
     q:'다시 집에 돌아갈 생각이 없나요?',
     note:'돌아갈 생각이 있다면 1388 상담을 먼저 받아보세요.',
-    yes:{next:'A-Q4'},no:{end:'a3_no'}
+    yes:{next:'A-Q4'},
+    no:{msg:{icon:'💛',title:'집에 돌아갈 생각이 있군요',
+        body:'상담을 통해 가정 복귀를 도울 수 있어요.\n하지만 지금 안전하게 머물 곳이 필요하다면 주거 지원도 함께 알아볼 수 있어요.',
+        info:'1388 (24시간 무료)에 먼저 연락해보세요. 계속 버튼을 누르면 주거 지원도 함께 알아볼게요.',
+        next:'A-Q4'}}
   },
   'A-Q4':{
     group:'A. 내 상황 파악',stepPct:35,
     q:'현재 만 9세 이상, 24세 이하인가요?',
     note:'만 나이 = 올해 연도 − 출생 연도 (생일 전이라면 −1)',
-    yes:{msg:{icon:'💙',title:"'가정 밖 청소년'에 해당합니다",body:'이 가이드에서 안내하는 지원 제도를 신청할 수 있어요.\n계속해서 나에게 맞는 제도를 찾아볼게요.',info:null,next:'B-Q1'}},
+    yes:{msg:{icon:'💙',title:"'가정 밖 청소년'에 해당합니다",body:'이 가이드에서 안내하는 지원 제도를 신청할 수 있는지 확인해 볼 수 있어요.\n계속해서 나에게 맞는 제도를 찾아볼게요.',info:null,next:'B-Q1'}},
     no:{end:'a4_no'}
+  },
+  'A-HOME1':{
+    group:'A. 내 상황 파악',stepPct:10,
+    q:'지금 어떤 곳에서 살고 있나요?',
+    note:'집 종류에 따라 알아볼 수 있는 지원이 달라져요.',
+    multi:[
+      {icon:'🏘️',label:'원룸·고시원·반지하 등 내가 구한 집',desc:'일반 임대차 계약이에요',val:'private',next:'B-Q1'},
+      {icon:'🏢',label:'공공임대주택 (LH·GH·SH 등)',desc:'정부나 공공기관이 운영하는 임대주택이에요',val:'public',next:'A-HOME2'},
+      {icon:'❓',label:'잘 모르겠어요',desc:'계약서나 임대인 정보를 확인해 보세요',val:'unknown',
+       msg:{icon:'📄',title:'계약서를 확인해 보세요',
+            body:'집에 임대차계약서가 있다면 임대인(집주인) 이름을 확인해 보세요.\n· 임대인이 LH·GH·SH 또는 공공기관이면 → 공공임대\n· 일반 개인이면 → 개인이 구한 집',
+            info:'계약서를 찾기 어렵다면 보호자나 담당 선생님, 또는 1388에 연락해 보세요.',
+            next:'A-HOME-CHECK'}}
+    ]
+  },
+  'A-HOME-CHECK':{
+    group:'A. 내 상황 파악',stepPct:10,
+    q:'집 종류를 확인하셨나요?',
+    note:null,
+    multi:[
+      {icon:'🏢',label:'공공임대(LH·GH·SH 등)에 살고 있어요',val:'is_public',next:'A-HOME2'},
+      {icon:'➡️',label:'아직 모르지만 계속 알아볼게요',desc:'주거 지원을 계속 탐색해요',val:'skip',next:'B-Q1'}
+    ]
+  },
+  'A-HOME2':{
+    group:'A. 내 상황 파악',stepPct:12,
+    q:'앞으로 어떻게 하고 싶나요?',
+    note:'현재 거주 중인 공공임대에 대한 계획을 선택해 주세요.',
+    multi:[
+      {icon:'📦',label:'다른 집으로 이사하고 싶어요',desc:'현재 공공임대를 나와 다른 곳으로 이동하고 싶어요',val:'move',next:'A-HOME3'},
+      {icon:'🔄',label:'같은 기관의 다른 임대 유형으로 바꾸고 싶어요',desc:'예: 전세임대 → 매입임대',val:'change_type',next:'A-HOME3'},
+      {icon:'🤔',label:'아직 미결정이에요',desc:'어떻게 해야 할지 정보를 먼저 알고 싶어요',val:'undecided',next:'A-HOME3'}
+    ]
+  },
+  'A-HOME3':{
+    group:'A. 내 상황 파악',stepPct:13,
+    q:'현재 어느 기관의 임대주택에 살고 있나요?',
+    note:null,
+    multi:[
+      {icon:'🏛️',label:'LH 한국토지주택공사',val:'lh',next:'A-HOME4'},
+      {icon:'🌿',label:'GH 경기주택도시공사',val:'gh',next:'A-HOME4'},
+      {icon:'🌆',label:'SH 서울주택도시공사',val:'sh',next:'A-HOME4'},
+      {icon:'❓',label:'다른 기관 또는 모름',val:'other',next:'A-HOME4'}
+    ]
+  },
+  'A-HOME4':{
+    group:'A. 내 상황 파악',stepPct:14,
+    q:'현재 어떤 유형의 임대주택에 살고 있나요?',
+    note:'모르셔도 괜찮아요. 대략적인 정보를 선택해 주세요.',
+    multi:[
+      {icon:'🏘️',label:'매입임대',desc:'LH·GH가 구입한 빌라·원룸에 거주',val:'buy',publicMove:true},
+      {icon:'🔑',label:'전세임대',desc:'LH 등이 집주인과 전세 계약 후 재임대',val:'lease',publicMove:true},
+      {icon:'🏢',label:'건설임대 (국민임대·행복주택 등)',desc:'공공기관이 직접 건설한 아파트형 주택',val:'build',publicMove:true},
+      {icon:'❓',label:'잘 모르겠어요',val:'unknown',publicMove:true}
+    ]
   },
   'B-Q1':{
     group:'B. 주거 지원 제도 알기',stepPct:45,
-    q:'청소년 쉼터 입소 경험이 있나요?',
-    note:'일시·단기·중장기 쉼터 모두 포함해요.',
-    yes:{next:'B-Q2'},
-    no:{result:['일시 청소년 쉼터','단기 청소년 쉼터','중장기 청소년 쉼터'],
-        matchInfo:[{ok:true,text:'현재 지원이 필요한 가정 밖 청소년이에요'}],
-        checkInfo:[{text:'쉼터 입소 경험이 없어도 지금 바로 쉼터에 연락할 수 있어요'}]}
+    q:'쉼터나 청소년자립지원관을 이용한 경험이 있나요?',
+    note:'일시·단기·중장기 쉼터와 청소년자립지원관 모두 포함해요.',
+    multi:[
+      {icon:'🏠',label:'청소년 쉼터 이용 경험만 있어요',desc:'자립지원관 이용 경험은 없어요',val:'shelter_only',next:'B-Q2'},
+      {icon:'🏢',label:'자립지원관만 이용했어요',desc:'쉼터 이용 경험은 없어요',val:'ygsc',next:'B-Q3'},
+      {icon:'🏘️',label:'둘 다 이용 경험 있어요',desc:'쉼터와 자립지원관 모두 이용했어요',val:'both',next:'B-Q2'},
+      {icon:'❌',label:'둘 다 이용 경험이 없어요',val:'none',
+       result:['일시 청소년 쉼터'],
+       matchInfo:[{ok:true,text:'현재 지원이 필요한 가정 밖 청소년이에요'}],
+       checkInfo:[{text:'쉼터 입소 경험이 없어도 지금 바로 쉼터에 연락할 수 있어요'}]}
+    ]
   },
   'B-Q2':{
     group:'B. 주거 지원 제도 알기',stepPct:55,
-    q:'쉼터 퇴소 예정이거나, 퇴소 5년 이내인가요?',
+    q:`쉼터 퇴소 예정이거나, 퇴소 5년<button class="term-btn" onclick="showTerm('퇴소 5년')">?</button> 이내인가요?`,
     note:null,
     yes:{next:'B-Q3'},
     no:{msg:{icon:'ℹ️',title:'LH 가정 밖 청소년 지원을 받기 어려워요',
@@ -1605,44 +1917,55 @@ const Q = {
   },
   'B-Q4':{
     group:'B. 주거 지원 제도 알기',stepPct:65,
-    q:'보증금 100만원을 마련할 수 있나요?',
-    note:null,
+    q:'LH 임대주택 계약 시 임대보증금 100만 원이 필요해요. 계약 전까지 준비할 수 있을 것 같나요?',
+    note:`임대보증금<button class="term-btn" onclick="showTerm('임대보증금')">?</button>은 신청 자격이 아니라 집에 입주할 때 내는 돈이에요. 지금 없어도 자립지원관을 통해 준비할 수 있어요.`,
     yes:{next:'B-Q5'},
-    no:{result:['청소년 자립지원관'],
-        matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:false,text:'보증금 100만원 마련 필요 → 자립지원관에서 도움을 받을 수 있어요'}],
-        checkInfo:[{text:'자립지원관에 연계하면 공공임대 추천서 발급과 보증금 마련을 도와줄 수 있어요'}]}
+    no:{msg:{icon:'💡',title:'보증금 준비가 어려워도 계속 찾아볼 수 있어요',
+        body:'지금 보증금이 없어도 주거 지원을 계속 알아볼 수 있어요.\n가까운 청소년 자립지원관에 보증금 준비와 신청에 도움을 받을 수 있는지 문의해 보세요.',
+        info:null,
+        extra:`<p class="msg-disclaimer">도움을 받을 수 있는 내용은 기관과 개인 상황에 따라 달라요. 보증금 지원이 보장되는 것은 아니에요.</p><div class="msg-ygsc-box"><div class="msg-ygsc-title">🏢 청소년 자립지원관에 문의하기</div><ul class="msg-ygsc-list"><li>내가 신청할 수 있는 주거 지원이 있는지</li><li>보증금 준비에 도움을 받을 수 있는지</li><li>필요한 서류와 신청 방법은 무엇인지</li></ul><a class="msg-ygsc-btn" href="https://www.1388.go.kr/sfi/YTOSP_SC_SFI_01" target="_blank">내 근처 자립지원관 알아보기 →</a></div>`,
+        emergencyBtn:true,
+        contLabel:'주거 지원 계속 알아보기 →',
+        next:'B-Q5'}}
   },
   'B-Q5':{
     group:'B. 주거 지원 제도 알기',stepPct:72,
-    q:'마지막 이용 쉼터와 연락할 수 있나요?',
-    note:'공공임대 추천서는 쉼터에서 발급해줘요.',
+    q:'마지막으로 이용한 쉼터 또는 자립지원관과 연락할 수 있나요?',
+    note:`공공임대 추천서<button class="term-btn" onclick="showTerm('추천서')">?</button>는 쉼터 또는 자립지원관에서 발급해줘요.`,
     yes:{next:'B-Q6'},
-    no:{msg:{icon:'💡',title:'1388에서도 입·퇴소확인서를 발급받을 수 있어요',
-        body:'쉼터와 직접 연락이 어려워도 1388 홈페이지에서 입·퇴소확인서를 발급받을 수 있어요.',
-        info:'공공임대 추천서는 청소년 자립지원관을 통해서도 발급받을 수 있어요.',next:'B-Q6'}}
+    no:{msg:{icon:'💡',title:'1388에서도 연락을 도와줄 수 있어요',
+        body:'쉼터나 자립지원관과 직접 연락이 어려워도 1388 홈페이지에서 입·퇴소확인서를 발급받을 수 있어요.',
+        info:'공공임대 추천서는 1388이나 청소년 자립지원관을 통해서도 발급받을 수 있어요.',next:'B-Q6'}}
   },
   'B-Q6':{
     group:'B. 주거 지원 제도 알기',stepPct:79,
     q:'입·퇴소확인서 발급이 가능한가요?',
-    note:'입·퇴소확인서와 공공임대 추천서 두 가지 모두 필요해요.',
-    yes:{next:'C-Q1'},
+    note:`입·퇴소확인서<button class="term-btn" onclick="showTerm('입·퇴소확인서')">?</button>와 공공임대 추천서<button class="term-btn" onclick="showTerm('추천서')">?</button> 두 가지가 필요해요. 청소년복지시설을 1년 이상 이용한 경우 추천서가 제외될 수 있어요. 적용 여부와 일시쉼터 이용 이력 포함 여부는 해당 기관(1388, LH)에 확인해 주세요.`,
+    yes:{next:'LH-INTRO'},
     no:{msg:{icon:'💡',title:'1388 홈페이지에서도 발급 가능해요',
         body:'1388 홈페이지(www.1388.go.kr)에서 입·퇴소확인서를 신청할 수 있어요.',
-        info:'두 서류가 준비되면 LH 유스타트로 신청할 수 있어요.',next:'C-Q1'}}
+        info:'두 서류가 준비되면 LH 유스타트로 신청을 진행해볼 수 있어요.',next:'LH-INTRO'}}
+  },
+  'LH-INTRO':{
+    group:'B. 주거 지원 제도 알기',stepPct:82,
+    lhSelect:true
+  },
+  'LH-LEASE-Q':{
+    group:'B. 주거 지원 제도 알기',stepPct:84,
+    q:'혼자 살 집을 알아봐요, 함께 살 집을 알아봐요?',
+    note:'조건은 지금까지의 답변과 함께 확인해요.',
+    multi:[
+      {icon:'🏠',label:'혼자 살 집을 알아봐요',desc:'청년 전세임대 단독형',val:'solo',lhDetail:'청년 전세임대 단독형'},
+      {icon:'👥',label:'함께 살 집을 알아봐요',desc:'청년 전세임대 셰어형 — 동성 친구·형제자매와 함께',val:'share',lhDetail:'청년 전세임대 셰어형'}
+    ]
   },
   'C-Q1':{
     group:'C. 희망 지역별 추천',stepPct:85,
-    q:'내가 살고 싶은 곳은 어디인가요?',
-    note:null,
+    q:'어느 지역에서 살고 싶나요?',
+    note:'경기도나 서울을 선택하면 LH 외에 GH·SH 정보도 함께 안내해 드려요.',
     multi:[
-      {icon:'🌆',label:'경기도',val:'gyeonggi',
-       result:['GH 행복주택·매입·전세임대'],
-       matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 마련 가능'},{ok:true,text:'희망 거주지: 경기도'}],
-       checkInfo:[{text:'GH는 경기도 내 집만 있어요. 600만원 이상 필요할 수 있으니 사전 확인하세요'}]},
-      {icon:'🏙️',label:'서울특별시',val:'seoul',
-       result:['SH 임대주택'],
-       matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'희망 거주지: 서울'}],
-       checkInfo:[{text:'서울에 1년 이상 거주 이력이 있으면 SH에서 가산점을 받을 수 있어요'}]},
+      {icon:'🌆',label:'경기도',val:'gyeonggi',next:'E-Q1'},
+      {icon:'🏙️',label:'서울특별시',val:'seoul',next:'E-Q1'},
       {icon:'🗾',label:'서울·경기 외 지역',val:'other',next:'E-Q1'}
     ]
   },
@@ -1691,7 +2014,7 @@ const Q = {
       {icon:'🤷',label:'잘 모르겠어요',val:'unknown',
        result:['LH 주거취약계층 전세임대'],
        matchInfo:[{ok:true,text:'비주택(고시원 등) 3개월 이상 거주'}],
-       checkInfo:[{text:'소득·재산·자동차 기준을 주민센터(행정복지센터)에서 확인해보세요. 기준 충족 시 신청할 수 있어요'}]}
+       checkInfo:[{text:'소득·재산·자동차 기준을 주민센터(행정복지센터)에서 먼저 확인해보세요. 기준에 맞으면 신청해볼 수 있어요'}]}
     ]
   },
   'E-Q1':{
@@ -1699,7 +2022,7 @@ const Q = {
     q:'같이 살 사람이 있나요? (동성 친구 또는 형제·자매·남매만 가능)',
     note:null,
     yes:{result:['청년 전세임대 셰어형'],
-         matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 없음'},{ok:true,text:'함께 살 사람 있음'}],
+         matchInfo:ans=>[{ok:true,text:({shelter_only:'청소년 쉼터 이용 경험 있음',ygsc:'청소년자립지원관 이용 경험 있음',both:'청소년 쉼터 및 자립지원관 이용 경험 있음'}[ans['B-Q1']]||'이용 경험 있음')},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 없음'},{ok:true,text:'함께 살 사람 있음'}],
          checkInfo:[{text:'동성 친구 또는 형제·자매·남매만 가능해요'}]},
     no:{next:'E-Q2'}
   },
@@ -1708,17 +2031,17 @@ const Q = {
     q:'나에게 더 중요한 것은?',
     note:null,
     multi:[
-      {icon:'💸',label:'월세를 정해진 만큼 예상 가능하게 내고 싶어요',val:'predictable',
+      {icon:'💸',label:'월세를 정해진 만큼 예상 가능하게 내고 싶어요',desc:'LH 매입임대 | 기존 빌라·원룸, 월세 금액 고정, 옵션 갖춰진 경우 많음, 최장 20년',val:'predictable',
        result:['LH 매입임대(가정 밖 청소년)'],
-       matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 월세 예측 선호'}],
+       matchInfo:ans=>[{ok:true,text:({shelter_only:'청소년 쉼터 이용 경험 있음',ygsc:'청소년자립지원관 이용 경험 있음',both:'청소년 쉼터 및 자립지원관 이용 경험 있음'}[ans['B-Q1']]||'이용 경험 있음')},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 월세 예측 선호'}],
        checkInfo:[]},
-      {icon:'🈚',label:'지금은 월세 거의 안 내면서 부담 없이 시작하고 싶어요',val:'cheap',
+      {icon:'🈚',label:'지금은 월세 거의 안 내면서 부담 없이 시작하고 싶어요',desc:'청년 전세임대 단독형 | 내가 원하는 집 직접 선택, 만 22세까지 월 납부금 0원, 최장 30년',val:'cheap',
        result:['청년 전세임대 단독형'],
-       matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 월 부담 최소 선호'}],
+       matchInfo:ans=>[{ok:true,text:({shelter_only:'청소년 쉼터 이용 경험 있음',ygsc:'청소년자립지원관 이용 경험 있음',both:'청소년 쉼터 및 자립지원관 이용 경험 있음'}[ans['B-Q1']]||'이용 경험 있음')},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 월 부담 최소 선호'}],
        checkInfo:[]},
-      {icon:'🏢',label:'한 곳에서 오래 안정적으로 살고 싶어요',val:'stable',
+      {icon:'🏢',label:'한 곳에서 오래 안정적으로 살고 싶어요',desc:'LH 건설임대 | 아파트형 공공주택, 최장 20~50년(유형별 상이), 단 1회만 입주 가능',val:'stable',
        result:['LH 건설임대(가정 밖 청소년)'],
-       matchInfo:[{ok:true,text:'쉼터 입소 경험 있음'},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 장기 안정 선호'}],
+       matchInfo:ans=>[{ok:true,text:({shelter_only:'청소년 쉼터 이용 경험 있음',ygsc:'청소년자립지원관 이용 경험 있음',both:'청소년 쉼터 및 자립지원관 이용 경험 있음'}[ans['B-Q1']]||'이용 경험 있음')},{ok:true,text:'퇴소 5년 이내'},{ok:true,text:'만 19세 이상'},{ok:true,text:'보증금 100만원 준비'},{ok:true,text:'혼자 거주 / 장기 안정 선호'}],
        checkInfo:[{text:'LH 건설임대는 가정 밖 청소년 자격으로 1회만 입주 가능해요'}]}
     ]
   }
@@ -1754,9 +2077,9 @@ const EXTRA = [
     cat:'전국',emergency:false,
     name:'긴급복지주거지원제도',emoji:'🏠',
     desc:'갑작스러운 위기(실직·질병·이혼·재난 등)로 주거가 불안정해진 가구에<br>임시 주거비를 지원해요.',
-    conditions:['위기 상황 해당','소득·재산 기준 있음'],
+    conditions:['위기 상황 해당','소득·재산 기준 있음','가정 밖 청소년 주택지원은 원칙적으로 만 19세 이상','미성년자 단독 신청은 행정복지센터에서 가능 여부 확인 필요'],
     how:'주민센터 방문 또는 긴급복지 ☎ 129로 전화하세요.',
-    link:null,region:'전국',source:'보건복지부',verified:'2024.11'
+    link:null,region:'전국',source:'보건복지부',verified:'2026.12'
   }
 ];
 
@@ -1779,7 +2102,7 @@ function renderEpCard(p){
 }
 
 function showExtra(){
-  let h=renderAnnouncementBanner()+`
+  let h=`
   <div class="ecat-label">공공임대 유형 비교</div>
   <div class="ep-compare-wrap">
     <div class="ep-compare-title">행복주택 vs 매입임대 vs 전세임대 — 뭐가 달라요?</div>
@@ -1825,6 +2148,9 @@ const END_MSGS = {
   a3_no:{icon:'💛',title:'집으로 돌아갈 생각이 있군요',body:'상담을 통해 가정 복귀를 지원받을 수 있어요. 강제로 결정하지 않아도 되니 편하게 연락해보세요.'},
   a4_no:{icon:'ℹ️',title:'나이 범위에 해당하지 않아요',body:'이 가이드의 주요 제도는 만 9~24세를 대상으로 해요.\n청년월세지원(만 19~34세), LH 주거취약계층 지원 등 다른 제도를 이용할 수 있어요.'},
   d_no:{icon:'❓',title:'아직 조건을 더 확인해야 해요',body:'LH 주거취약계층 전세임대의 조건에 모두 맞지 않을 수 있어요.\n하지만 불명확한 부분은 직접 주민센터에서 확인해보세요.',note:'주민센터·행정복지센터 방문 또는 1388로 문의'},
+  public_housing:{icon:'🏡',title:'공공임대 거주 중 이사·유형 변경 안내',
+    body:'현재 공공임대에 사시는 경우, 같은 기관에서 유형 변경·재계약·이전 신청을 할 수 있어요.\n\n기관별 문의처\n· LH: 1600-1004\n· GH (경기도): 031-250-8500\n· SH (서울): 02-2600-3500',
+    note:'이사 전에 현재 계약 종료 시기, 보증금 반환 절차, 새 주택 신청 가능 여부를 미리 확인하세요.'},
   generic:{icon:'💙',title:'상담을 추천해드려요',body:'상황에 맞는 더 정확한 안내는 청소년 상담 1388을 통해 받을 수 있어요.'}
 };
 
@@ -1851,6 +2177,28 @@ function showScreen(id){
 function showEntry(){S={phase:'entry',qId:null,path:[],ans:{},resultProg:null,resultMeta:null};showScreen('entry');if(window.coverScrollInit)coverScrollInit()}
 function showTeam(){showScreen('team-screen');if(window.teamArticleInit)teamArticleInit()}
 function showContact(){showScreen('contact-screen')}
+function showPro(){
+  showScreen('pro-screen');
+  const tbody=document.getElementById('pro-data-tbody');
+  if(!tbody||tbody.dataset.filled) return;
+  const now=new Date();
+  let rows='';
+  Object.keys(P).forEach(name=>{
+    const p=P[name];
+    if(!p.source||!p.verified) return;
+    const [y,m]=p.verified.split('.').map(Number);
+    const verDate=new Date(y,m-1,1);
+    const months=Math.floor((now-verDate)/1000/60/60/24/30.5);
+    const stale=months>=6;
+    rows+=`<tr>
+      <td>${name}</td>
+      <td style="font-size:11.5px">${p.source}</td>
+      <td class="${stale?'pro-data-stale':''}">${p.verified}${stale?' ⚠️':''}</td>
+    </tr>`;
+  });
+  tbody.innerHTML=rows;
+  tbody.dataset.filled='1';
+}
 function openContactMail(){
   const msg=document.getElementById('contact-msg').value.trim();
   if(!msg){alert('문의 내용을 입력해 주세요.');return;}
@@ -1902,12 +2250,67 @@ function renderTree(){
   document.getElementById('prog-fill').style.width=pct;
   document.getElementById('prog-num').textContent=pct;
 
+  if(q.intro){
+    document.getElementById('tree-body').innerHTML=`
+      <span class="q-tag">${q.group}</span>
+      ${q.intro.html}
+      <button class="msg-cont" style="margin-top:20px" onclick="afterMsg('${q.intro.next}')">${q.intro.nextLabel}</button>`;
+    return;
+  }
+
+  if(q.lhSelect){
+    const _ANN='https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026';
+    document.getElementById('tree-body').innerHTML=`
+      <span class="q-tag">${q.group}</span>
+      <p class="lh-sel-lead">관심 있는 주거 지원을 선택해 보세요. 필요한 서류와 신청 방법을 확인할 수 있어요.</p>
+      <div class="lh-sel-cards">
+        <div class="lh-sel-item">
+          <button class="lh-sel-card" onclick="selectLHCard('buy')">
+            <span class="lh-sel-icon">🏘️</span>
+            <div class="lh-sel-body">
+              <div class="lh-sel-name">매입임대</div>
+              <div class="lh-sel-desc">LH가 구입한 빌라·원룸에 거주해요. 월세가 정해져 있어 예측하기 쉬워요. 최장 20년.</div>
+              <div class="lh-sel-cta">필요한 서류와 신청 방법 보기 →</div>
+            </div>
+          </button>
+          <a class="lh-sel-ann-link" href="${_ANN}" target="_blank">📋 매입임대 모집공고 보기 — 접속 후 유형: 매입임대 선택 →</a>
+        </div>
+        <div class="lh-sel-item">
+          <button class="lh-sel-card" onclick="selectLHCard('lease')">
+            <span class="lh-sel-icon">🔑</span>
+            <div class="lh-sel-body">
+              <div class="lh-sel-name">전세임대 (단독·셰어)</div>
+              <div class="lh-sel-desc">내가 원하는 집을 직접 찾으면 LH가 전세 계약을 해줘요. 만 22세까지 월 납부금 0원. 최장 30년.</div>
+              <div class="lh-sel-cta">필요한 서류와 신청 방법 보기 →</div>
+            </div>
+          </button>
+          <a class="lh-sel-ann-link" href="${_ANN}" target="_blank">📋 전세임대 모집공고 보기 — 접속 후 유형: 전세임대 선택 →</a>
+        </div>
+        <div class="lh-sel-item">
+          <button class="lh-sel-card" onclick="selectLHCard('build')">
+            <span class="lh-sel-icon">🏢</span>
+            <div class="lh-sel-body">
+              <div class="lh-sel-name">건설임대</div>
+              <div class="lh-sel-desc">LH가 직접 지은 아파트형 공공주택이에요. 한 곳에서 오래 거주할 수 있지만 1회만 입주 가능해요.</div>
+              <div class="lh-sel-cta">필요한 서류와 신청 방법 보기 →</div>
+            </div>
+          </button>
+          <a class="lh-sel-ann-link" href="${_ANN}" target="_blank">📋 건설임대 모집공고 보기 — 접속 후 유형: 행복주택·국민임대·통합공공임대·영구임대 중 선택 →</a>
+        </div>
+      </div>
+      <div class="lh-intro-note">지역·공고 시기에 따라 모집이 없을 수 있어요. 경기도나 서울이 목표라면 지역별 GH·SH 정보도 함께 확인해 드려요.</div>`;
+    return;
+  }
+
   let choicesHtml='';
   if(q.multi){
     choicesHtml=q.multi.map(opt=>
       `<button class="c-btn" onclick="selectMulti('${S.qId}','${opt.val}')">
         <span class="c-icon">${opt.icon}</span>
-        <span class="c-label">${opt.label}</span>
+        <div class="c-label-wrap">
+          <span class="c-label">${opt.label}</span>
+          ${opt.desc?`<span class="c-desc">${opt.desc}</span>`:''}
+        </div>
       </button>`
     ).join('');
   } else {
@@ -1936,13 +2339,24 @@ function selectBool(qId,isYes){
 }
 function selectMulti(qId,val){
   S.ans[qId]=val;
+  if(qId==='C-Q1'&&S.ans['_lhDetailProg']){
+    const prog=S.ans['_lhDetailProg'];
+    delete S.ans['_lhDetailProg'];
+    showLHDetail(prog);
+    return;
+  }
   processBranch(Q[qId].multi.find(o=>o.val===val));
 }
 function processBranch(b){
   if(!b) return;
   if(b.end){showEnd(b.end);return}
-  if(b.result){showResult(b.result[0],b.matchInfo,b.checkInfo);return}
+  if(b.result){
+    const mi=typeof b.matchInfo==='function'?b.matchInfo(S.ans):b.matchInfo;
+    showResult(b.result[0],mi,b.checkInfo);return
+  }
   if(b.msg){showMsg(b.msg);return}
+  if(b.lhDetail){showLHDetail(b.lhDetail);return}
+  if(b.publicMove){showPublicMoveResult();return}
   if(b.next){S.qId=b.next;S.path.push(b.next);renderTree()}
 }
 
@@ -1956,7 +2370,9 @@ function showMsg(m){
       <div class="msg-title">${m.title}</div>
       <div class="msg-body">${m.body}</div>
       ${m.info?`<div class="msg-info">💡 ${m.info}</div>`:''}
-      <button class="msg-cont" onclick="afterMsg('${m.next}')">계속하기 →</button>
+      ${m.extra||''}
+      ${m.emergencyBtn?`<button class="msg-emg-btn" onclick="startEmergency()">🚨 오늘 밤 잘 곳이 없어요</button>`:''}
+      <button class="msg-cont" onclick="afterMsg('${m.next}')">${m.contLabel||'계속하기 →'}</button>
     </div>`;
 }
 function afterMsg(nextQ){
@@ -1976,10 +2392,51 @@ function goBack(){
 }
 
 // ── RESULT ────────────────────────────────────────────────────────────
+function renderSecondarySection(secName){
+  const sp=P[secName];
+  if(!sp) return '';
+  const secTitle={'GH 행복주택·매입·전세임대':'📍 경기도 — 추가로 알아볼 수 있는 지원','SH 임대주택':'📍 서울 — 추가로 알아볼 수 있는 지원'};
+  let h=`<div class="rsec rsec-addendum">
+    <div class="addendum-label">${secTitle[secName]||'📍 지역별 추가 지원'}</div>
+    <div class="addendum-name">${sp.emoji} ${secName}</div>
+    <div class="addendum-summary">${sp.summary}</div>
+    <div class="rsec-h" style="margin-top:16px">💰 핵심 조건</div>
+    <div class="fin-grid">
+      <div class="fin-item"><div class="fin-lbl">보증금</div><div class="fin-val">${sp.fin.deposit}</div></div>
+      <div class="fin-item"><div class="fin-lbl">월 부담</div><div class="fin-val">${sp.fin.monthly}</div></div>
+      <div class="fin-item"><div class="fin-lbl">거주 기간</div><div class="fin-val">${sp.fin.duration}</div></div>
+      <div class="fin-item"><div class="fin-lbl">지역</div><div class="fin-val">${sp.fin.region}</div></div>
+    </div>
+    ${sp.note?`<div style="margin-top:12px;font-size:13px;color:var(--y600);background:var(--y100);padding:10px 14px">⚠️ ${sp.note}</div>`:''}
+    <div class="rsec-h" style="margin-top:20px;margin-bottom:12px">🚀 신청 방법</div>
+    <div class="apply-list">`;
+  sp.apply.forEach((step,i)=>{
+    let lh='';
+    if(step.links){lh=`<br><span class="a-link-row">${step.links.map(l=>`<a class="a-link${l.cls?' '+l.cls:''}" href="${l.url}" target="_blank">${l.label}</a>`).join('')}</span>`;}
+    else if(step.link){lh=`<br><a class="a-link" href="${step.link.url}" target="_blank">${step.link.label} →</a>`;}
+    h+=`<div class="apply-row"><div class="a-num">${i+1}</div><div class="a-text">${step.text}${lh}</div></div>`;
+  });
+  const secContact={'GH 행복주택·매입·전세임대':{org:'GH 경기주택도시공사',tel:'031-250-8500'},'SH 임대주택':{org:'SH 서울주택도시공사 콜센터',tel:'02-2600-3500'}};
+  const sc=secContact[secName];
+  h+=`</div>`;
+  if(sc){h+=`<div class="rsec-h" style="margin-top:20px;margin-bottom:12px">📞 문의처</div>
+    <div class="contact-info"><span class="contact-org">${sc.org}</span><a class="contact-tel" href="tel:${sc.tel}">${sc.tel}</a></div>`;}
+  h+=`<p style="font-size:12px;color:var(--t3);margin-top:16px;line-height:1.6">※ LH 신청 자격을 갖춘 경우에도 ${secName.includes('GH')?'GH':'SH'} 별도 자격 요건을 확인해 주세요. 모집 공고마다 조건이 다를 수 있어요.</p>`;
+  h+=`</div>`;
+  return h;
+}
+
 function showResult(progName,matchInfo,checkInfo){
   S.resultProg=progName;S.resultMeta={matchInfo,checkInfo};
   const prog=P[progName];
   if(!prog){showEntry();return}
+
+  // Enrich matchInfo with region if not already present
+  const _rLabels={'gyeonggi':'희망 거주지: 경기도','seoul':'희망 거주지: 서울','other':'희망 거주지: 서울·경기 외'};
+  const _rLabel=_rLabels[S.ans['C-Q1']];
+  if(_rLabel&&matchInfo&&!matchInfo.some(m=>m.text&&m.text.includes('희망 거주지'))){
+    matchInfo=[...matchInfo,{ok:true,text:_rLabel}];
+  }
 
   const ckKey='zip_ck_'+progName;
   const ck=JSON.parse(localStorage.getItem(ckKey)||'{}');
@@ -1989,14 +2446,15 @@ function showResult(progName,matchInfo,checkInfo){
       <div class="r-cat">${prog.emoji} ${prog.cat}</div>
       <div class="r-name">${progName}</div>
       <div class="r-summary">${prog.summary}</div>
-    </div>`;
+    </div>
+    <div class="r-disclaimer">ℹ️ <strong>신청 가능성 안내</strong> — 이 결과는 신청할 수 있는 지원을 알아보기 위한 안내예요. 최종 선정 여부는 해당 기관에서 확인해야 해요.</div>`;
 
   // why + finance: 2열 나란히 (why가 없으면 finance만 풀너비)
   const hasWhy=matchInfo&&matchInfo.length;
   if(hasWhy) h+=`<div class="r-two-col">`;
 
   if(hasWhy){
-    h+=`<div class="rsec"><div class="rsec-h">🎯 왜 이 제도가 추천됐나요</div><div class="match-list">`;
+    h+=`<div class="rsec"><div class="rsec-h">✅ 신청 자격 확인</div><div class="match-list">`;
     matchInfo.forEach(m=>{
       h+=`<div class="match-row ${m.ok?'m-ok':'m-chk'}">
         <span class="m-dot">${m.ok?'✓':'!'}</span><span>${m.text}</span></div>`;
@@ -2040,6 +2498,7 @@ function showResult(progName,matchInfo,checkInfo){
   // docs
   if(prog.docs.length){
     h+=`<div class="rsec"><div class="rsec-h">📋 준비 서류 체크리스트</div>
+      <p class="privacy-note">🔒 체크 표시는 이 기기 브라우저에만 저장돼요. 응답 내용은 서버에 저장되지 않아요.</p>
       <p style="font-size:12px;color:var(--t3);margin-bottom:12px">탭해서 완료 체크할 수 있어요.</p>
       <div class="doc-list">`;
     prog.docs.forEach(doc=>{
@@ -2054,6 +2513,7 @@ function showResult(progName,matchInfo,checkInfo){
             <span class="dbg dbg-fr">${doc.cost}</span>
             ${doc.link?`<a class="d-link" href="${doc.link}" target="_blank">바로가기 →</a>`:''}
           </div>
+          ${doc.change?`<div class="d-change">📢 ${doc.change}</div>`:''}
         </div>
       </div>`;
     });
@@ -2066,14 +2526,64 @@ function showResult(progName,matchInfo,checkInfo){
   // apply
   h+=`<div class="rsec"><div class="rsec-h">🚀 신청 방법</div><div class="apply-list">`;
   prog.apply.forEach((step,i)=>{
+    let linkHtml='';
+    if(step.links){
+      linkHtml=`<br><span class="a-link-row">${step.links.map(l=>`<a class="a-link${l.cls?' '+l.cls:''}" href="${l.url}" target="_blank">${l.label}</a>`).join('')}</span>`;
+    } else if(step.link){
+      linkHtml=`<br><a class="a-link" href="${step.link.url}" target="_blank">${step.link.label} →</a>`;
+    }
     h+=`<div class="apply-row">
       <div class="a-num">${i+1}</div>
-      <div class="a-text">${step.text}
-        ${step.link?`<br><a class="a-link" href="${step.link.url}" target="_blank">${step.link.label} →</a>`:''}
-      </div>
+      <div class="a-text">${step.text}${linkHtml}</div>
     </div>`;
   });
+  if(progName!=='청소년 자립지원관'){
+    h+=`<div class="apply-notice">📢 최신 모집 공고를 꼭 확인하세요. 공고마다 세부 조건이 다를 수 있어요.</div>`;
+  }
   h+=`</div></div>`;
+
+  // 문의처
+  const contactMap={
+    'LH 주거 지원':{org:'LH 한국토지주택공사 콜센터',tel:'1600-1004',url:'https://apply.lh.or.kr'},
+    'LH 주거 지원 준비':{org:'청소년 상담 전화 1388',tel:'1388',url:null},
+    '경기도 주거 지원':{org:'GH 경기주택도시공사',tel:'031-250-8500',url:'https://www.gh.or.kr'},
+    '서울시 주거 지원':{org:'SH 서울주택도시공사 콜센터',tel:'02-2600-3500',url:'https://www.i-sh.co.kr'},
+    '주거취약계층 지원':{org:'주민센터·행정복지센터 또는 LH',tel:'1600-1004',url:null},
+    '청소년 복지시설':{org:'청소년 상담 전화 1388',tel:'1388',url:null}
+  };
+  const ci=contactMap[prog.cat];
+  if(ci){
+    h+=`<div class="rsec"><div class="rsec-h">📞 문의처</div>
+      <div class="contact-info">
+        <span class="contact-org">${ci.org}</span>
+        ${ci.tel?`<a class="contact-tel" href="tel:${ci.tel}">${ci.tel}</a>`:''}
+        ${ci.url?`<a class="a-link" href="${ci.url}" target="_blank">홈페이지 →</a>`:''}
+      </div>
+    </div>`;
+  }
+
+  // 가까운 쉼터·자립지원관
+  if(prog.cat!=='청소년 복지시설'){
+    h+=`<div class="rsec"><div class="rsec-h">🤝 가까운 쉼터·자립지원관에서 도움받기</div>
+      <p style="font-size:14px;line-height:1.8;color:var(--t2);margin-bottom:14px">신청 과정에서 모르는 것이 있으면 지역 쉼터·자립지원관이 함께 도와줄 수 있어요. 서류 준비, 기관 연계, 신청 방법까지 도움받을 수 있어요.</p>
+      <span class="a-link-row">
+        <a class="a-link" href="tel:1388">📞 1388 청소년 상담 전화</a>
+        <a class="a-link a-link-out" href="https://www.1388.go.kr/sfi/YTOSP_SC_SFI_01" target="_blank">내 근처 자립지원관 찾기</a>
+      </span>
+    </div>`;
+  }
+
+  // 현실적 준비 정보 (LH 제도만)
+  if(prog.cat==='LH 주거 지원'){
+    h+=`<div class="rsec"><div class="rsec-h">🗓️ 현실적인 준비 정보</div>
+      <div class="prep-list">
+        <div class="prep-item"><span class="prep-icon">⏱️</span><span>신청부터 입주까지 시간이 걸려요. 쉼터 퇴소 전에 미리 준비하세요. (평균 소요 기간은 LH에 직접 확인하세요)</span></div>
+        <div class="prep-item"><span class="prep-icon">💰</span><span>보증금 외에도 월 임대료, 관리비, 공과금(가스·전기·수도), 이사비가 들어요. 미리 계획하세요.</span></div>
+        <div class="prep-item"><span class="prep-icon">📋</span><span>LH 유스타트 생활지원사업도 함께 신청할 수 있어요. 주거비·생활비 추가 지원을 받을 수 있어요.</span></div>
+        <div class="prep-item"><span class="prep-icon">📌</span><span>입주 후엔 전입신고, 가스·전기 개통, 인터넷 신청 등을 처리해야 해요. 주민센터에서 도움받을 수 있어요.</span></div>
+      </div>
+    </div>`;
+  }
 
   // source
   h+=`<div class="rsec">
@@ -2103,6 +2613,11 @@ function showResult(progName,matchInfo,checkInfo){
     h+=`</div></div>`;
   }
 
+  // secondary regional program
+  const _secMap={'gyeonggi':'GH 행복주택·매입·전세임대','seoul':'SH 임대주택'};
+  const _secName=_secMap[S.ans['C-Q1']];
+  if(_secName&&P[_secName])h+=renderSecondarySection(_secName);
+
   // save
   h+=`<div class="save-row">
       <button class="save-btn" onclick="saveResult()">⬇️ 결과 저장</button>
@@ -2112,6 +2627,232 @@ function showResult(progName,matchInfo,checkInfo){
 
   document.getElementById('result-body').innerHTML=h;
   showScreen('result-screen');
+}
+
+function selectLHCard(type){
+  S.ans['LH-INTRO']=type;
+  if(type==='buy') showLHDetail('LH 매입임대(가정 밖 청소년)');
+  else if(type==='build') showLHDetail('LH 건설임대(가정 밖 청소년)');
+  else if(type==='lease'){S.qId='LH-LEASE-Q';S.path.push('LH-LEASE-Q');renderTree();}
+}
+
+function backToLHIntro(){
+  while(S.path.length>1&&S.path[S.path.length-1]!=='LH-INTRO'){
+    const last=S.path[S.path.length-1];S.path.pop();delete S.ans[last];
+  }
+  S.qId='LH-INTRO';showScreen('tree-screen');renderTree();
+}
+
+function goToRegion(){
+  S.ans['_lhDetailProg']=S.resultProg;
+  if(!S.path.includes('C-Q1')) S.path.push('C-Q1');
+  S.qId='C-Q1';showScreen('tree-screen');renderTree();
+}
+
+function toggleLHDoc(key,el){
+  if(!S.lhChecks) S.lhChecks={};
+  S.lhChecks[key]=!S.lhChecks[key];
+  el.classList.toggle('lhd-checked',S.lhChecks[key]);
+  el.querySelector('.lhd-doc-check').textContent=S.lhChecks[key]?'✓':'';
+}
+
+function showLHDetail(progName){
+  const prog=P[progName];
+  if(!prog){showEntry();return}
+  S.resultProg=progName;
+  if(!S.lhChecks) S.lhChecks={};
+
+  const confirmed=[];const checks=[];
+  const _expMap={'shelter_only':'청소년 쉼터 이용 경험 있음','ygsc':'청소년자립지원관 이용 경험 있음','both':'청소년 쉼터 및 자립지원관 이용 경험 있음'};
+  if(_expMap[S.ans['B-Q1']]) confirmed.push(_expMap[S.ans['B-Q1']]);
+  if(S.ans['B-Q2']==='yes') confirmed.push('쉼터 퇴소 5년 이내');
+  if(S.ans['B-Q3']==='yes') confirmed.push('청소년자립지원관 이용 이력 있음');
+  if(S.ans['B-Q4']==='yes') confirmed.push('보증금 준비 가능 (100만원)');
+  if(S.ans['B-Q5']==='yes') confirmed.push('추천서 발급 가능 (쉼터·자립지원관)');
+  if(S.ans['B-Q6']==='yes') confirmed.push('입·퇴소확인서 발급 가능');
+  checks.push('무주택 세대구성원 여부 (기관 확인 필요)');
+  if(progName==='LH 건설임대(가정 밖 청소년)') checks.push('가정 밖 청소년 자격으로 1회만 입주 가능해요');
+  if(progName==='청년 전세임대 셰어형') checks.push('동성 친구 또는 형제·자매·남매만 가능해요 (2인 이상). 보증금은 LH(1600-1004)에 직접 확인하세요');
+  checks.push('최종 자격 여부는 LH 모집공고 기준으로 담당자가 확인해요');
+
+  const lhNavPath={
+    '청년 전세임대 단독형':'LH청약플러스 → 청약신청 → 유스타트 → 청년전세임대 단독형',
+    '청년 전세임대 셰어형':'LH청약플러스 → 청약신청 → 유스타트 → 청년전세임대 셰어형',
+    'LH 매입임대(가정 밖 청소년)':'LH청약플러스 → 청약신청 → 유스타트 → 가정 밖 청소년 매입임대',
+    'LH 건설임대(가정 밖 청소년)':'LH청약플러스 → 청약신청 → 유스타트 → 가정 밖 청소년 건설임대'
+  };
+  const navPath=lhNavPath[progName]||'LH청약플러스 → 청약신청 → 유스타트';
+  const LH_ANN_BASE='https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026';
+  const _annFilter={
+    '청년 전세임대 단독형':'전세임대',
+    '청년 전세임대 셰어형':'전세임대',
+    'LH 매입임대(가정 밖 청소년)':'매입임대',
+    'LH 건설임대(가정 밖 청소년)':'건설임대',
+    '소년소녀가정 전세임대':'전세임대',
+    'LH 주거취약계층 전세임대':'전세임대',
+  };
+  const annType=_annFilter[progName]||null;
+  const annFilterGuide=annType==='건설임대'
+    ?'유형 필터: 행복주택 · 국민임대 · 통합공공임대 · 영구임대 중 선택'
+    :annType?'유형 필터: '+annType+' 선택':'';
+
+  let h=`
+    <div class="r-hero">
+      <div class="r-cat">🏛️ LH 유스타트 — 가정 밖 청소년</div>
+      <div class="r-name">${prog.emoji} ${progName}</div>
+      <div class="r-summary">${prog.summary}</div>
+    </div>
+    <div class="r-disclaimer">ℹ️ <strong>참고 안내</strong> — 최종 선정 여부와 필요한 서류는 해당 기관의 최신 모집공고에서 확인해야 해요.</div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">✅ 신청 자격</div><div class="match-list">`;
+  confirmed.forEach(t=>{h+=`<div class="match-row m-ok"><span class="m-dot">✓</span><span>${t}</span></div>`;});
+  checks.forEach(t=>{h+=`<div class="match-row m-chk"><span class="m-dot">?</span><span>${t}</span></div>`;});
+  h+=`</div></div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">💰 내가 준비할 돈</div>
+    <table class="lhd-fin-table">
+      <tr><td>보증금</td><td>${prog.fin.deposit}</td></tr>
+      <tr><td>월 임대료</td><td>${prog.fin.monthly}</td></tr>
+      <tr><td>거주 기간</td><td>${prog.fin.duration}</td></tr>
+      <tr><td>지역</td><td>${prog.fin.region}</td></tr>
+      <tr><td>관리비·공과금</td><td>별도 (입주 후 발생)</td></tr>
+      <tr><td>이사비</td><td>별도</td></tr>
+    </table>
+    <p class="lhd-fin-note">※ 금액은 모집공고마다 달라질 수 있어요. 정확한 금액은 LH(1600-1004)에 문의하세요.</p>
+  </div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">📋 준비 서류 체크리스트</div>
+    <p class="privacy-note">🔒 체크 표시는 현재 탐색 중에만 유지돼요. 새로고침하거나 처음으로 돌아가면 사라져요.</p>`;
+  prog.docs.forEach(doc=>{
+    const ck=S.lhChecks[progName+'_'+doc.name];
+    h+=`<div class="lhd-doc-row${ck?' lhd-checked':''}" onclick="toggleLHDoc('${progName}_${doc.name}',this)">
+      <div class="lhd-doc-check">${ck?'✓':''}</div>
+      <div class="lhd-doc-info">
+        <div class="lhd-doc-name">${doc.name}</div>
+        <div class="lhd-doc-how">${doc.how} · ${doc.cost}${doc.online?' · <span class="dbg dbg-on">온라인 발급</span>':''}</div>
+        ${doc.link?`<a class="a-link" href="${doc.link}" target="_blank" onclick="event.stopPropagation()">바로가기 →</a>`:''}
+        ${doc.change?`<div class="lhd-doc-change">📢 ${doc.change}</div>`:''}
+      </div>
+    </div>`;
+  });
+  h+=`</div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">🚀 신청 방법</div><div class="apply-list">
+    <div class="apply-row"><div class="a-num">0</div><div class="a-text">모집공고를 먼저 확인해요. 공고마다 자격 조건·접수 기간이 달라요.<br><a class="a-link a-link-out" href="${LH_ANN_BASE}" target="_blank">LH청약플러스 ${annType?annType+' ':' '}모집공고 보기 →</a>${annFilterGuide?` <span class="lh-ann-filter">${annFilterGuide}</span>`:''}</div></div>`;
+  prog.apply.forEach((step,i)=>{
+    let lk='';
+    if(step.links) lk=`<br><span class="a-link-row">${step.links.map(l=>`<a class="a-link${l.cls?' '+l.cls:''}" href="${l.url}" target="_blank">${l.label}</a>`).join('')}</span>`;
+    else if(step.link) lk=`<br><a class="a-link" href="${step.link.url}" target="_blank">${step.link.label} →</a>`;
+    h+=`<div class="apply-row"><div class="a-num">${i+1}</div><div class="a-text">${step.text}${lk}</div></div>`;
+  });
+  h+=`<div class="apply-notice">📢 최신 모집 공고를 꼭 확인하세요. 공고마다 세부 조건이 다를 수 있어요.</div>
+  </div></div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">🔗 모집공고 · 신청</div>
+    <div class="lh-ann-links">
+      <div class="lh-ann-link-row">
+        <div class="lh-ann-link-label">① ${annType||'LH'} 모집공고 확인</div>
+        ${annFilterGuide?`<div class="lh-ann-link-hint">접속 후 → ${annFilterGuide}</div>`:''}
+        <a class="a-link a-link-out" href="${LH_ANN_BASE}" target="_blank">LH청약플러스 모집공고 목록 →</a>
+        <p class="lh-ann-search-tip">연결된 홈페이지에서 '유스타트'를 검색해 보세요.</p>
+      </div>
+      <div class="lh-ann-link-row">
+        <div class="lh-ann-link-label">② 신청하기</div>
+        <div class="lh-ann-link-hint">${navPath}</div>
+        <a class="a-link a-link-out" href="https://apply.lh.or.kr" target="_blank">LH청약플러스 신청 →</a>
+      </div>
+    </div>
+    <p class="lh-ann-note">모집공고 확인(공고문 메뉴)과 신청하기는 별개예요. 공고문에서 자격 조건을 확인한 뒤 신청하세요.</p>
+  </div>`;
+
+  h+=`<div class="rsec"><div class="rsec-h">📞 문의·도움받기</div>
+    <div class="contact-info">
+      <span class="contact-org">LH 한국토지주택공사 콜센터</span>
+      <a class="contact-tel" href="tel:1600-1004">1600-1004</a>
+    </div>
+    <p style="font-size:14px;line-height:1.8;color:var(--t2);margin-top:14px;margin-bottom:10px;word-break:keep-all">신청 과정에서 모르는 것이 있으면 지역 쉼터·자립지원관이 함께 도와줄 수 있어요. 서류 준비, 기관 연계, 신청 방법까지 도움받을 수 있어요.</p>
+    <span class="a-link-row">
+      <a class="a-link" href="tel:1388">📞 1388 청소년 상담 전화</a>
+      <a class="a-link a-link-out" href="https://www.1388.go.kr/sfi/YTOSP_SC_SFI_01" target="_blank">내 근처 자립지원관 찾기</a>
+    </span>
+  </div>`;
+
+  h+=`<div class="rsec"><div class="src-row">
+    <span>📌 출처: ${prog.source}</span><span>·</span>
+    <span>마지막 확인: ${prog.verified}</span><span>·</span>
+    <button class="rep-btn" onclick="reportError('${progName}')">정보가 달라요</button>
+  </div></div>`;
+
+  const _secMap={'gyeonggi':'GH 행복주택·매입·전세임대','seoul':'SH 임대주택'};
+  const _secName=_secMap[S.ans['C-Q1']];
+  if(_secName&&P[_secName]) h+=renderSecondarySection(_secName);
+
+  h+=`<div class="lhd-nav">
+    <button class="msg-cont" onclick="goToRegion()">📍 희망 지역의 지원도 알아보기 →</button>
+    <button class="lhd-btn-sec" onclick="backToLHIntro()">← 다른 LH 유형 보기</button>
+    <button class="reset-btn" onclick="showEntry()">↩ 처음부터 다시 찾기</button>
+  </div>`;
+
+  document.getElementById('result-body').innerHTML=h;
+  showScreen('result-screen');
+}
+
+function showPublicMoveResult(){
+  const intentLabels={move:'다른 집으로 이사 희망',change_type:'임대 유형 변경 희망',undecided:'미결정'};
+  const orgLabels={lh:'LH 한국토지주택공사',gh:'GH 경기주택도시공사',sh:'SH 서울주택도시공사',other:'기타 기관'};
+  const typeLabels={buy:'매입임대',lease:'전세임대',build:'건설임대',unknown:'알 수 없음'};
+  const orgContacts={
+    lh:{org:'LH 한국토지주택공사 콜센터',tel:'1600-1004'},
+    gh:{org:'GH 경기주택도시공사',tel:'031-250-8500'},
+    sh:{org:'SH 서울주택도시공사 콜센터',tel:'02-2600-3500'},
+    other:{org:'청소년 상담 전화 1388',tel:'1388'}
+  };
+  const intent=S.ans['A-HOME2'];
+  const org=S.ans['A-HOME3'];
+  const type=S.ans['A-HOME4'];
+  const orgContact=orgContacts[org]||orgContacts.other;
+
+  let h=`
+    <div class="r-hero">
+      <div class="r-cat">🏢 공공임대 거주 안내</div>
+      <div class="r-name">공공임대 이사·유형 변경 안내</div>
+      <div class="r-summary">현재 공공임대주택에 거주 중이신 분을 위한 정보예요.</div>
+    </div>
+    <div class="r-disclaimer">ℹ️ <strong>참고 안내</strong> — 이 내용은 일반적인 절차를 안내하는 내용이에요. 세부 조건과 가능 여부는 반드시 현재 임대주택 담당 기관에 확인해 주세요.</div>
+    <div class="rsec"><div class="rsec-h">📋 선택하신 상황</div>
+      <div class="match-list">
+        ${intent?`<div class="match-row m-ok"><span class="m-dot">✓</span><span>계획: ${intentLabels[intent]||intent}</span></div>`:''}
+        ${org?`<div class="match-row m-ok"><span class="m-dot">✓</span><span>기관: ${orgLabels[org]||org}</span></div>`:''}
+        ${type?`<div class="match-row m-ok"><span class="m-dot">✓</span><span>유형: ${typeLabels[type]||type}</span></div>`:''}
+      </div>
+    </div>
+    <div class="rsec"><div class="rsec-h">🔍 먼저 확인할 것들</div>
+      <div class="prep-list">
+        <div class="prep-item"><span class="prep-icon">📋</span><span><strong>현재 계약 조건 확인</strong> — 계약 기간, 갱신 가능 여부, 임대료 조건 등을 먼저 확인해 보세요.</span></div>
+        <div class="prep-item"><span class="prep-icon">⚠️</span><span><strong>임의 해지 주의</strong> — 공공임대 계약은 임차인이 일방적으로 중도 해지하기 어려워요. 반드시 기관에 먼저 문의해야 해요.</span></div>
+        <div class="prep-item"><span class="prep-icon">📦</span><span><strong>이사 절차</strong> — 이사를 원한다면 현재 임대주택 반납 절차와 새 주택 신청이 별도로 진행돼요.</span></div>
+        <div class="prep-item"><span class="prep-icon">🔄</span><span><strong>유형 변경</strong> — 같은 기관 내에서도 유형 변경은 별도 신청이 필요하고, 자격 조건을 다시 충족해야 해요.</span></div>
+        <div class="prep-item"><span class="prep-icon">📞</span><span><strong>직접 문의 필수</strong> — 세부 절차와 가능 여부는 현재 임대주택 담당 기관에 반드시 연락해 주세요.</span></div>
+      </div>
+    </div>
+    <div class="rsec"><div class="rsec-h">📞 문의처</div>
+      <div class="contact-info">
+        <span class="contact-org">${orgContact.org}</span>
+        <a class="contact-tel" href="tel:${orgContact.tel}">${orgContact.tel}</a>
+      </div>
+    </div>
+    <button class="msg-cont" style="margin-bottom:12px" onclick="continueFromPublic()">🔍 다른 주거 지원도 알아보기 →</button>
+    <button class="reset-btn" onclick="showEntry()">↩ 처음부터 다시 찾기</button>`;
+
+  document.getElementById('result-body').innerHTML=h;
+  showScreen('result-screen');
+}
+
+function continueFromPublic(){
+  S.qId='B-Q1';
+  S.path.push('B-Q1');
+  showScreen('tree-screen');
+  renderTree();
 }
 
 function toggleDoc(ckKey,docName,el){
@@ -2139,69 +2880,6 @@ function saveResult(){
   }
 }
 
-// ── COVER SCROLL ANIMATION ────────────────────────────────────────────
-(function(){
-  const prefRed=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  function fitTitle(){
-    const el=document.getElementById('cv-en-title');
-    if(!el) return;
-    const mob=window.matchMedia('(max-width:767px)').matches;
-    if(mob){el.style.fontSize='';el.style.whiteSpace='normal';return}
-    const target=window.innerWidth-48;
-    el.style.whiteSpace='nowrap';
-    el.style.fontSize='1px';
-    const w=el.scrollWidth;
-    if(w>0) el.style.fontSize=(target/w)+'px';
-  }
-
-  function getProgress(){
-    const t=document.getElementById('cv-track');
-    if(!t) return 0;
-    return Math.max(0,Math.min(1,-t.getBoundingClientRect().top/window.innerHeight));
-  }
-
-  function apply(p){
-    if(prefRed) return;
-    const mob=window.matchMedia('(max-width:767px)').matches;
-    const f=mob?0.5:1;
-    const enTitle=document.getElementById('cv-en-title');
-    const book=document.getElementById('cv-book');
-    const koWrap=document.querySelector('.cv-ko-title-wrap');
-    const descWrap=document.querySelector('.cv-desc-wrap');
-    if(!enTitle||!book) return;
-    enTitle.style.transform='translateY('+(-p*40*f)+'px)';
-    enTitle.style.opacity=String(Math.max(0,1-p*2));
-    const tilt=mob?0:-8*(1-p);
-    book.style.transform='rotateY('+tilt+'deg) translateY('+(-p*20*f)+'px)';
-    if(koWrap){
-      koWrap.style.transform='translateY('+(-p*16*f)+'px)';
-      koWrap.style.opacity=String(Math.max(0,1-p*1.8));
-    }
-    if(descWrap){
-      descWrap.style.transform='translateY('+(-p*24*f)+'px)';
-      descWrap.style.opacity=String(Math.max(0,1-p*1.6));
-    }
-  }
-
-  window.coverScrollInit=function(){fitTitle();apply(0)};
-
-  fitTitle();
-  apply(0);
-  document.fonts.ready.then(function(){fitTitle();apply(getProgress());});
-
-  if(!prefRed){
-    window.addEventListener('scroll',function(){
-      if(!document.getElementById('entry').classList.contains('active')) return;
-      apply(getProgress());
-    },{passive:true});
-  }
-
-  window.addEventListener('resize',function(){
-    if(!document.getElementById('entry').classList.contains('active')) return;
-    fitTitle();
-  });
-})();
 
 // ── COVER BOTTOM-NAV DROPDOWN ────────────────────────────────────────
 (function(){
@@ -2327,145 +3005,6 @@ function saveResult(){
   };
 })();
 
-// ── INTRO SCROLL TEXT FILL ────────────────────────────────────────────
-(function(){
-  const prefRed=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const lines=[
-    '복잡한 기준과 흩어진 정보 사이에서',
-    '필요한 지원을 놓치지 않도록.',
-    '쉬운 질문으로 나에게 맞는',
-    '주거 지원을 찾아보세요.'
-  ];
-  const FAINT='rgba(80,55,120,0.28)';
-  const DARK=getComputedStyle(document.documentElement).getPropertyValue('--cv-title-color').trim()||'rgba(50,23,77,.88)';
-  let charEls=[];
-
-  function build(){
-    const el=document.getElementById('intro-text');
-    if(!el) return;
-    el.setAttribute('aria-label',lines.join(' '));
-    const wrap=document.createElement('span');
-    wrap.setAttribute('aria-hidden','true');
-    lines.forEach((line)=>{
-      const lineEl=document.createElement('span');
-      lineEl.className='intro-line';
-      line.split(' ').forEach((word,wi,arr)=>{
-        const wordEl=document.createElement('span');
-        wordEl.className='intro-word';
-        [...word].forEach(ch=>{
-          const s=document.createElement('span');
-          s.className='intro-ch';
-          s.textContent=ch;
-          s.style.color=prefRed?DARK:FAINT;
-          wordEl.appendChild(s);
-        });
-        lineEl.appendChild(wordEl);
-        if(wi<arr.length-1){
-          const sp=document.createElement('span');
-          sp.className='intro-ch';
-          sp.textContent=' ';
-          sp.style.color=prefRed?DARK:FAINT;
-          lineEl.appendChild(sp);
-        }
-      });
-      wrap.appendChild(lineEl);
-    });
-    el.innerHTML='';
-    el.appendChild(wrap);
-    charEls=Array.from(el.querySelectorAll('.intro-ch'));
-  }
-
-  function getP(){
-    const sec=document.getElementById('intro-scroll');
-    if(!sec||!charEls.length) return 0;
-    const vh=window.innerHeight;
-    const scrollY=window.scrollY;
-    const maxScroll=Math.max(0,document.documentElement.scrollHeight-vh);
-    if(scrollY>=maxScroll-1) return 1;
-    const r=sec.getBoundingClientRect();
-    const secAbsTop=scrollY+r.top;
-    const startScroll=secAbsTop-vh*0.8;
-    const endScroll=Math.min(secAbsTop+sec.offsetHeight-vh*0.55,maxScroll);
-    if(endScroll<=startScroll) return 1;
-    return Math.max(0,Math.min(1,(scrollY-startScroll)/(endScroll-startScroll)));
-  }
-
-  function apply(p){
-    if(prefRed) return;
-    const filled=p*charEls.length;
-    charEls.forEach((c,i)=>{c.style.color=i<filled?DARK:FAINT});
-  }
-
-  build();
-  apply(getP());
-
-  let raf=null;
-  window.addEventListener('scroll',function(){
-    if(!document.getElementById('entry').classList.contains('active')) return;
-    if(raf) cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(()=>{apply(getP());raf=null});
-  },{passive:true});
-  window.addEventListener('resize',function(){apply(getP());},{passive:true});
-  document.fonts.ready.then(()=>{apply(getP());});
-})();
-
-// ── 모집공고 자동 로드 ─────────────────────────────────────────────────
-let _annCache = null;
-
-async function loadAnnouncements() {
-  if (_annCache) return _annCache;
-  try {
-    const r = await fetch('data/announcements.json?t=' + Date.now());
-    if (r.ok) {
-      _annCache = await r.json();
-      return _annCache;
-    }
-  } catch (e) { /* 로컬 환경 또는 파일 없음 */ }
-  return null;
-}
-
-function renderAnnouncementBanner() {
-  // 비동기 로드 후 DOM 업데이트 방식으로 처리
-  const bannerId = 'live-ann-banner-' + Date.now();
-  loadAnnouncements().then(data => {
-    const el = document.getElementById(bannerId);
-    if (!el) return;
-    if (!data || !(data.announcements || []).length) {
-      el.innerHTML = '<div class="ann-banner-empty">현재 모집 중인 공고를 확인 중이에요.</div>';
-      return;
-    }
-    const now = new Date();
-    // 신청 종료일이 오늘 이후인 공고만 표시
-    const active = data.announcements.filter(a => {
-      if (!a.apply_end) return true;
-      const end = new Date(a.apply_end.replace(/\./g,'-'));
-      return end >= now;
-    }).slice(0, 8);
-
-    if (!active.length) {
-      el.innerHTML = '<div class="ann-banner-empty">현재 모집 중인 공고가 없어요. 모집 시작 시 알림으로 안내드려요.</div>';
-      return;
-    }
-    const chips = active.map(a => {
-      const isNew = a.collected_at && (now - new Date(a.collected_at)) / 86400000 < 3;
-      return `<div class="ann-chip">
-        ${isNew ? '<span class="ann-chip-new">NEW</span>' : ''}
-        <div class="ann-chip-name">${a.title || '공고명 없음'}</div>
-        <div class="ann-chip-meta">${a.region || '전국'} · ~${a.apply_end || '모집 중'}</div>
-        ${a.apply_url ? `<a class="ann-chip-link" href="${a.apply_url}" target="_blank">공고 보기 →</a>` : ''}
-      </div>`;
-    }).join('');
-    const lastUpdated = data.last_updated ? data.last_updated.slice(0, 10) : '';
-    el.innerHTML = `<div class="ann-scroll">${chips}</div>
-      <div class="ann-last-updated">마지막 업데이트: ${lastUpdated} · LH 공공데이터포털 연동</div>`;
-  });
-
-  return `<div class="ann-banner">
-    <div class="ann-banner-title"><span class="ann-live-dot"></span>현재 모집 중인 공고</div>
-    <div id="${bannerId}"><div class="ann-banner-empty">공고 정보를 불러오는 중...</div></div>
-    <div class="ann-verified-note">✓ LH 공공데이터포털 공식 API 연동 · 자격 진단 완료 후 해당 공고로 직접 연결돼요</div>
-  </div>`;
-}
 
 function showEnd(code){
   const m=END_MSGS[code]||END_MSGS.generic;
