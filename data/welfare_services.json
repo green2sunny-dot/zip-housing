@@ -1,0 +1,23 @@
+{
+  "services": [
+    {
+      "id": "welfare_18a6ac1b180c9178",
+      "source": "보건복지부 · 복지로",
+      "source_url": "https://www.bokjiro.go.kr",
+      "source_type": "welfare_api",
+      "title": "[테스트] 가정 밖 청소년 주거지원 서비스",
+      "summary": "청소년 쉼터 퇴소 후 자립을 위한 주거 지원",
+      "target": "가정 밖 청소년 (만 9~24세)",
+      "region": "전국",
+      "apply_url": "https://www.bokjiro.go.kr",
+      "support_type": "주거비 지원",
+      "apply_method": "주민센터 방문 신청",
+      "contact": "",
+      "collected_at": "2026-12-19T06:26:56.246284+09:00",
+      "raw_hash": "18a6ac1b180c9178",
+      "status": "new",
+      "approval_status": "pending_review"
+    }
+  ],
+  "last_updated": "2026-12-19T06:26:56.246389+09:00"
+}
