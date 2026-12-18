@@ -47,70 +47,67 @@ def fetch_announcements(api_key: str) -> list:
 
     all_items = []
     page = 1
-    total = 999
-    while len(all_items) < total:
-        items, total = _fetch_page(api_key, page)
+    per_page = 100
+    while True:
+        items = _fetch_page(api_key, page, per_page)
         if not items:
             break
         all_items.extend(items)
+        if len(items) < per_page:
+            break
         page += 1
         time.sleep(0.3)
 
-    logger.info(f"LH 임대공고 전체 수집: {len(all_items)}건 (총 {total}건)")
+    logger.info(f"LH 임대공고 전체 수집: {len(all_items)}건")
     return all_items
 
 
-def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> tuple:
+def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
     url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-        logger.info(f"API 응답 최상위 키: {list(data.keys()) if isinstance(data, dict) else type(data)}")
-        return _extract_items(data)
+
+        # 리스트 형식으로 바로 반환하는 경우
+        if isinstance(data, list):
+            logger.info(f"리스트 응답: {len(data)}건, 첫 항목 키: {list(data[0].keys()) if data else '없음'}")
+            return data
+
+        # 딕셔너리 형식
+        if isinstance(data, dict):
+            if "OpenAPI_ServiceResponse" in data:
+                err = data["OpenAPI_ServiceResponse"].get("cmmMsgHeader", {})
+                logger.error(f"API 오류: {err.get('errMsg')} / {err.get('returnAuthMsg')}")
+                return []
+
+            # 표준 data.go.kr 형식
+            if "response" in data:
+                body = data["response"].get("body", {})
+                items = body.get("items", {})
+                if not items:
+                    logger.info(f"items 없음. totalCount={body.get('totalCount', 0)}")
+                    return []
+                item_list = items.get("item", [])
+                if isinstance(item_list, dict):
+                    item_list = [item_list]
+                return item_list if isinstance(item_list, list) else []
+
+            # LH 자체 형식
+            if "dsSch" in data:
+                return data["dsSch"].get("dsList", [])
+
+            logger.error(f"알 수 없는 형식. 키: {list(data.keys())}")
+            for k, v in list(data.items())[:2]:
+                logger.info(f"  [{k}]: {str(v)[:300]}")
+
+        return []
     except requests.RequestException as e:
         logger.error(f"LH API 오류: {e}")
-        return [], 0
+        return []
     except (ValueError, KeyError) as e:
         logger.error(f"LH API 응답 파싱 오류: {e}")
-        return [], 0
-
-
-def _extract_items(data: dict) -> tuple:
-    if not isinstance(data, dict):
-        logger.error(f"예상치 못한 응답 타입: {type(data)}")
-        return [], 0
-
-    if "OpenAPI_ServiceResponse" in data:
-        err = data["OpenAPI_ServiceResponse"].get("cmmMsgHeader", {})
-        logger.error(f"API 오류: {err.get('errMsg')} / {err.get('returnAuthMsg')}")
-        return [], 0
-
-    # 표준 data.go.kr 형식
-    if "response" in data:
-        body = data["response"].get("body", {})
-        total = int(body.get("totalCount", 0))
-        items = body.get("items", {})
-        if not items:
-            logger.info(f"items 비어있음. totalCount={total}, body 키: {list(body.keys())}")
-            return [], total
-        item_list = items.get("item", [])
-        if isinstance(item_list, dict):
-            item_list = [item_list]
-        return (item_list if isinstance(item_list, list) else []), total
-
-    # LH 자체 형식 (dsSch)
-    if "dsSch" in data:
-        ds = data["dsSch"]
-        total = int(ds.get("totalCount", 0))
-        item_list = ds.get("dsList", [])
-        return (item_list if isinstance(item_list, list) else []), total
-
-    logger.error(f"알 수 없는 응답 형식. 키: {list(data.keys())}")
-    # 첫 번째 키 값 로깅으로 구조 파악
-    for k, v in list(data.items())[:2]:
-        logger.info(f"  [{k}]: {str(v)[:200]}")
-    return [], 0
+        return []
 
 
 def filter_relevant(announcements: list) -> list:
