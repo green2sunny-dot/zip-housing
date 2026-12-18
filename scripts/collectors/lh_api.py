@@ -1,6 +1,6 @@
 """
-국토교통부 마이홈포털 공공주택 모집공고 조회 서비스
-API: 공공데이터포털 (data.go.kr)
+LH 한국토지주택공사 임대공고 조회 서비스
+API: 공공데이터포털 (data.go.kr) - B552555/lhLeaseNoticeInfo1
 환경변수: LH_API_KEY
 """
 
@@ -23,26 +23,14 @@ DATA_DIR = BASE_DIR / "data"
 ANNOUNCEMENTS_FILE = DATA_DIR / "announcements.json"
 PENDING_FILE = DATA_DIR / "pending_changes.json"
 
-# 마이홈포털 API 엔드포인트 (목록 조회)
-MYHOME_API = "https://apis.data.go.kr/1613000/MYHOMESEARCHService2/getMoveCurRecruitList2"
+LH_API = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
 
-# 가정 밖 청소년 / 자립준비청년 관련 키워드
 TARGET_KEYWORDS = [
     "가정 밖 청소년", "가정밖청소년", "유스타트", "청소년쉼터", "쉼터",
     "자립준비청년", "보호종료", "자립지원관",
     "청년전세임대", "청년매입임대", "소년소녀가정",
     "주거취약계층", "행복주택", "매입임대", "전세임대",
     "국민임대", "영구임대", "공공임대",
-]
-
-# 공급유형 코드 (임대주택만)
-SUPPLY_TYPE_CODES = [
-    "01",  # 국민임대
-    "02",  # 영구임대
-    "03",  # 행복주택
-    "04",  # 전세임대
-    "05",  # 매입임대
-    "06",  # 장기전세
 ]
 
 
@@ -59,75 +47,94 @@ def fetch_announcements(api_key: str) -> list:
 
     all_items = []
     page = 1
-    while True:
+    total = 999
+    while len(all_items) < total:
         items, total = _fetch_page(api_key, page)
-        all_items.extend(items)
-        if not items or len(all_items) >= total:
+        if not items:
             break
+        all_items.extend(items)
         page += 1
         time.sleep(0.3)
 
-    logger.info(f"마이홈포털 전체 수집: {len(all_items)}건 (총 {total}건)")
+    logger.info(f"LH 임대공고 전체 수집: {len(all_items)}건 (총 {total}건)")
     return all_items
 
 
 def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> tuple:
-    # serviceKey는 URL에 직접 삽입 (이중 인코딩 방지)
-    url = f"{MYHOME_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
+    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         data = resp.json()
         logger.info(f"API 응답 최상위 키: {list(data.keys()) if isinstance(data, dict) else type(data)}")
-        items, total = _extract_items(data)
-        return items, total
+        return _extract_items(data)
     except requests.RequestException as e:
-        logger.error(f"마이홈포털 API 오류: {e}")
+        logger.error(f"LH API 오류: {e}")
         return [], 0
     except (ValueError, KeyError) as e:
-        logger.error(f"마이홈포털 응답 파싱 오류: {e}")
+        logger.error(f"LH API 응답 파싱 오류: {e}")
         return [], 0
 
 
 def _extract_items(data: dict) -> tuple:
-    try:
-        # XML 오류 응답 감지
-        if isinstance(data, str) or "OpenAPI_ServiceResponse" in str(data):
-            logger.error(f"API 오류 응답: {str(data)[:200]}")
-            return [], 0
+    if not isinstance(data, dict):
+        logger.error(f"예상치 못한 응답 타입: {type(data)}")
+        return [], 0
 
-        body = data.get("response", {}).get("body", {})
+    if "OpenAPI_ServiceResponse" in data:
+        err = data["OpenAPI_ServiceResponse"].get("cmmMsgHeader", {})
+        logger.error(f"API 오류: {err.get('errMsg')} / {err.get('returnAuthMsg')}")
+        return [], 0
+
+    # 표준 data.go.kr 형식
+    if "response" in data:
+        body = data["response"].get("body", {})
         total = int(body.get("totalCount", 0))
         items = body.get("items", {})
         if not items:
-            logger.info(f"items 비어있음. body 키: {list(body.keys())}")
+            logger.info(f"items 비어있음. totalCount={total}, body 키: {list(body.keys())}")
             return [], total
         item_list = items.get("item", [])
         if isinstance(item_list, dict):
             item_list = [item_list]
         return (item_list if isinstance(item_list, list) else []), total
-    except (AttributeError, TypeError) as e:
-        logger.error(f"_extract_items 오류: {e}, data 타입: {type(data)}")
-        return [], 0
+
+    # LH 자체 형식 (dsSch)
+    if "dsSch" in data:
+        ds = data["dsSch"]
+        total = int(ds.get("totalCount", 0))
+        item_list = ds.get("dsList", [])
+        return (item_list if isinstance(item_list, list) else []), total
+
+    logger.error(f"알 수 없는 응답 형식. 키: {list(data.keys())}")
+    # 첫 번째 키 값 로깅으로 구조 파악
+    for k, v in list(data.items())[:2]:
+        logger.info(f"  [{k}]: {str(v)[:200]}")
+    return [], 0
 
 
 def filter_relevant(announcements: list) -> list:
-    """청소년/청년 주거 관련 공고만 필터링"""
     relevant = []
     for item in announcements:
         text = " ".join(str(v) for v in item.values())
         if any(kw in text for kw in TARGET_KEYWORDS):
             relevant.append(item)
-        # 키워드 없어도 임대주택 공고는 모두 포함 (가정 밖 청소년 신청 가능)
         elif _is_rental_housing(item):
             relevant.append(item)
     return relevant
 
 
 def _is_rental_housing(item: dict) -> bool:
-    supply_type = str(item.get("splTypeNm", item.get("CNT_NM", ""))).lower()
+    # LH API 필드명 모두 체크
+    fields = [
+        item.get("HTY_NM", ""),        # 주택유형명
+        item.get("CCR_CNNT_SYS_DS_CD", ""),
+        item.get("splTypeNm", ""),
+        item.get("PAN_NM", ""),
+    ]
+    text = " ".join(str(f) for f in fields)
     rental_types = ["임대", "행복주택", "국민", "영구"]
-    return any(t in supply_type for t in rental_types)
+    return any(t in text for t in rental_types)
 
 
 def _detect_target_type(item: dict) -> list:
@@ -150,41 +157,50 @@ def normalize_announcement(raw: dict) -> dict:
         json.dumps(raw, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()[:16]
 
-    # 마이홈포털 API 필드명 매핑
+    # LH API 필드명 (표준형 + LH자체형 모두 처리)
     title = (
-        raw.get("panmNm")           # 공고명
-        or raw.get("houseNm")       # 주택명
-        or raw.get("ANN_NM")
+        raw.get("PAN_NM")               # LH: 공고명
+        or raw.get("panmNm")
+        or raw.get("SBD_LGO_NM")
         or "공고명 없음"
     )
     region = (
-        raw.get("sidoCdNm")         # 시도명
-        or raw.get("lgdCdNm")       # 시군구명
-        or raw.get("CTRT_AREA_NM")
+        raw.get("SUBSCRPT_AREA_CODE_NM") # LH: 청약지역명
+        or raw.get("CNT_AREA_NM")
+        or raw.get("sidoCdNm")
         or "전국"
     )
     apply_start = (
-        raw.get("rcritPblancDe")    # 모집공고일
-        or raw.get("RCRIT_DE", "")
+        raw.get("RCRIT_PBLANC_DE")       # LH: 모집공고일
+        or raw.get("rcritPblancDe")
+        or ""
     )
     apply_end = (
-        raw.get("przwnerPresnatnDe") # 당첨자 발표일 (마감 기준)
+        raw.get("CLSG_DE")               # LH: 접수마감일
+        or raw.get("przwnerPresnatnDe")
         or raw.get("endDe")
-        or raw.get("ENDDE", "")
+        or ""
     )
     supply_type = (
-        raw.get("splTypeNm")        # 공급유형명
-        or raw.get("CNT_NM", "")
+        raw.get("HTY_NM")                # LH: 주택유형명
+        or raw.get("splTypeNm")
+        or ""
     )
-    detail_url = raw.get("pblancUrl") or "https://www.myhome.go.kr"
+    pan_id = raw.get("PAN_ID") or raw.get("pblancNo") or ""
+    detail_url = (
+        raw.get("LH_URL")
+        or raw.get("pblancUrl")
+        or f"https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWtanc.do?panId={pan_id}"
+        if pan_id else "https://apply.lh.or.kr"
+    )
 
     return {
-        "id": f"myhome_{content_hash}",
-        "source": "국토교통부 마이홈포털",
-        "source_url": "https://www.myhome.go.kr",
-        "source_type": "myhome_api",
+        "id": f"lh_{content_hash}",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
         "title": title,
-        "announcement_no": raw.get("pblancNo", raw.get("ANN_NO", "")),
+        "announcement_no": pan_id,
         "region": region,
         "supply_type": supply_type,
         "apply_start": apply_start,
@@ -226,7 +242,7 @@ def save_pending(data: dict):
 
 def run():
     api_key = get_api_key()
-    logger.info("=== 마이홈포털 공고 수집 시작 ===")
+    logger.info("=== LH 임대공고 수집 시작 ===")
 
     raw_items = fetch_announcements(api_key)
     relevant = filter_relevant(raw_items)
@@ -257,38 +273,27 @@ def run():
             })
         save_pending(pending)
 
-    logger.info("=== 마이홈포털 공고 수집 완료 ===")
+    logger.info("=== LH 임대공고 수집 완료 ===")
     return new_items
 
 
 def _dummy_announcements() -> list:
     return [
         {
-            "pblancNo": "TEST-001",
-            "panmNm": "[테스트] 가정 밖 청소년 유스타트 매입임대 입주자 모집공고",
-            "splTypeNm": "매입임대",
-            "rcritPblancDe": "2025-01-01",
-            "przwnerPresnatnDe": "2025-01-31",
-            "sidoCdNm": "서울특별시",
-            "pblancUrl": "https://www.myhome.go.kr",
+            "PAN_ID": "TEST-001",
+            "PAN_NM": "[테스트] 가정 밖 청소년 유스타트 매입임대 입주자 모집공고",
+            "HTY_NM": "매입임대",
+            "RCRIT_PBLANC_DE": "2025-01-01",
+            "CLSG_DE": "2025-01-31",
+            "SUBSCRPT_AREA_CODE_NM": "서울특별시",
         },
         {
-            "pblancNo": "TEST-002",
-            "panmNm": "[테스트] 행복주택 입주자 모집공고 - 청년 우선공급",
-            "splTypeNm": "행복주택",
-            "rcritPblancDe": "2025-02-01",
-            "przwnerPresnatnDe": "2025-02-28",
-            "sidoCdNm": "경기도",
-            "pblancUrl": "https://www.myhome.go.kr",
-        },
-        {
-            "pblancNo": "TEST-003",
-            "panmNm": "[테스트] 국민임대주택 입주자 모집공고",
-            "splTypeNm": "국민임대",
-            "rcritPblancDe": "2025-02-01",
-            "przwnerPresnatnDe": "2025-03-15",
-            "sidoCdNm": "부산광역시",
-            "pblancUrl": "https://www.myhome.go.kr",
+            "PAN_ID": "TEST-002",
+            "PAN_NM": "[테스트] 행복주택 입주자 모집공고 - 청년 우선공급",
+            "HTY_NM": "행복주택",
+            "RCRIT_PBLANC_DE": "2025-02-01",
+            "CLSG_DE": "2025-02-28",
+            "SUBSCRPT_AREA_CODE_NM": "경기도",
         },
     ]
 
