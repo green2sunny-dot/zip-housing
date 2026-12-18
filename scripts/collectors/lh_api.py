@@ -23,8 +23,8 @@ DATA_DIR = BASE_DIR / "data"
 ANNOUNCEMENTS_FILE = DATA_DIR / "announcements.json"
 PENDING_FILE = DATA_DIR / "pending_changes.json"
 
-# 마이홈포털 API 엔드포인트
-MYHOME_API = "https://apis.data.go.kr/1613000/MYHOMESEARCHService2/getMoveCurRecruitDetail2"
+# 마이홈포털 API 엔드포인트 (목록 조회)
+MYHOME_API = "https://apis.data.go.kr/1613000/MYHOMESEARCHService2/getMoveCurRecruitList2"
 
 # 가정 밖 청소년 / 자립준비청년 관련 키워드
 TARGET_KEYWORDS = [
@@ -72,17 +72,13 @@ def fetch_announcements(api_key: str) -> list:
 
 
 def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> tuple:
-    params = {
-        "serviceKey": api_key,
-        "pageNo": page,
-        "numOfRows": per_page,
-        "type": "json",
-    }
+    # serviceKey는 URL에 직접 삽입 (이중 인코딩 방지)
+    url = f"{MYHOME_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
     try:
-        resp = requests.get(MYHOME_API, params=params, timeout=15)
+        resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-        logger.debug(f"API 응답 키: {list(data.keys()) if isinstance(data, dict) else type(data)}")
+        logger.info(f"API 응답 최상위 키: {list(data.keys()) if isinstance(data, dict) else type(data)}")
         items, total = _extract_items(data)
         return items, total
     except requests.RequestException as e:
