@@ -26,11 +26,13 @@ PENDING_FILE = DATA_DIR / "pending_changes.json"
 LH_API = "http://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
 
 TARGET_KEYWORDS = [
+    # 가정 밖 청소년 직접 대상
     "가정 밖 청소년", "가정밖청소년", "유스타트", "청소년쉼터", "쉼터",
+    # 자립준비청년 직접 대상
     "자립준비청년", "보호종료", "자립지원관",
+    # 청년 임대 유형 (우선공급 가능)
     "청년전세임대", "청년매입임대", "소년소녀가정",
     "주거취약계층", "행복주택", "매입임대", "전세임대",
-    "국민임대", "영구임대", "공공임대",
 ]
 
 
@@ -118,22 +120,7 @@ def filter_relevant(announcements: list) -> list:
         text = " ".join(str(v) for v in item.values())
         if any(kw in text for kw in TARGET_KEYWORDS):
             relevant.append(item)
-        elif _is_rental_housing(item):
-            relevant.append(item)
     return relevant
-
-
-def _is_rental_housing(item: dict) -> bool:
-    # LH API 필드명 모두 체크
-    fields = [
-        item.get("HTY_NM", ""),        # 주택유형명
-        item.get("CCR_CNNT_SYS_DS_CD", ""),
-        item.get("splTypeNm", ""),
-        item.get("PAN_NM", ""),
-    ]
-    text = " ".join(str(f) for f in fields)
-    rental_types = ["임대", "행복주택", "국민", "영구"]
-    return any(t in text for t in rental_types)
 
 
 def _detect_target_type(item: dict) -> list:
