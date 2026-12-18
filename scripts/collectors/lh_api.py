@@ -63,7 +63,7 @@ def fetch_announcements(api_key: str) -> list:
 
 
 def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
-    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json"
+    url = f"{LH_API}?serviceKey={api_key}&pageNo={page}&numOfRows={per_page}&type=json&PAN_SS=1"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
@@ -77,19 +77,29 @@ def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
             # [{"dsSch": {...}}, ...] 구조 처리
             if data and "dsSch" in data[0]:
                 announcements = []
-                for wrapper in data:
+                for i, wrapper in enumerate(data):
                     ds = wrapper.get("dsSch", {})
+                    logger.info(f"dsSch[{i}] 타입: {type(ds).__name__}, 키: {list(ds.keys()) if isinstance(ds, dict) else '(리스트)' if isinstance(ds, list) else ds}")
                     if isinstance(ds, list):
+                        logger.info(f"  → 리스트 {len(ds)}건")
                         announcements.extend(ds)
                     elif isinstance(ds, dict):
-                        ds_list = ds.get("dsList", ds.get("dsDetail", []))
-                        if isinstance(ds_list, list):
-                            announcements.extend(ds_list)
-                        elif isinstance(ds_list, dict):
-                            announcements.append(ds_list)
+                        # dsList 또는 dsDetail 키 탐색
+                        for list_key in ["dsList", "dsDetail", "dsSchList"]:
+                            if list_key in ds:
+                                ds_list = ds[list_key]
+                                logger.info(f"  → {list_key} {len(ds_list) if isinstance(ds_list, list) else '단건'}건")
+                                if isinstance(ds_list, list):
+                                    announcements.extend(ds_list)
+                                elif isinstance(ds_list, dict):
+                                    announcements.append(ds_list)
+                                break
                         else:
-                            announcements.append(ds)
-                logger.info(f"dsSch 언래핑 후: {len(announcements)}건, 샘플 키: {list(announcements[0].keys()) if announcements else '없음'}")
+                            # 리스트 키 없으면 이 dict 자체가 단건 공고일 수 있음
+                            keys = list(ds.keys())
+                            if any(k in keys for k in ["PAN_NM", "HTY_NM", "CCR_CNNT_SYS_DS_CD"]):
+                                announcements.append(ds)
+                logger.info(f"dsSch 언래핑 후: {len(announcements)}건, 샘플 키: {list(announcements[0].keys())[:8] if announcements else '없음'}")
                 return announcements
 
             return data
