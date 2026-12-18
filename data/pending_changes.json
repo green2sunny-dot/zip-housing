@@ -109,6 +109,90 @@
       "approval_status": "pending",
       "auto_approvable": false,
       "review_note": "링크 접근 불가: HTTP 404"
+    },
+    {
+      "id": "chg_9516bee746dbee1e",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "myhome_9516bee746dbee1e",
+        "source": "국토교통부 마이홈포털",
+        "source_url": "https://www.myhome.go.kr",
+        "source_type": "myhome_api",
+        "title": "[테스트] 가정 밖 청소년 유스타트 매입임대 입주자 모집공고",
+        "announcement_no": "TEST-001",
+        "region": "서울특별시",
+        "supply_type": "매입임대",
+        "apply_start": "2025-01-01",
+        "apply_end": "2025-01-31",
+        "apply_url": "https://www.myhome.go.kr",
+        "collected_at": "2026-12-18T22:40:48.231140+09:00",
+        "raw_hash": "9516bee746dbee1e",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "homeless_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T22:40:48.233005+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_bddc72f9e8cea7aa",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "myhome_bddc72f9e8cea7aa",
+        "source": "국토교통부 마이홈포털",
+        "source_url": "https://www.myhome.go.kr",
+        "source_type": "myhome_api",
+        "title": "[테스트] 행복주택 입주자 모집공고 - 청년 우선공급",
+        "announcement_no": "TEST-002",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2025-02-01",
+        "apply_end": "2025-02-28",
+        "apply_url": "https://www.myhome.go.kr",
+        "collected_at": "2026-12-18T22:40:48.231207+09:00",
+        "raw_hash": "bddc72f9e8cea7aa",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T22:40:48.233013+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_12df461e650438a4",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "myhome_12df461e650438a4",
+        "source": "국토교통부 마이홈포털",
+        "source_url": "https://www.myhome.go.kr",
+        "source_type": "myhome_api",
+        "title": "[테스트] 국민임대주택 입주자 모집공고",
+        "announcement_no": "TEST-003",
+        "region": "부산광역시",
+        "supply_type": "국민임대",
+        "apply_start": "2025-02-01",
+        "apply_end": "2025-03-15",
+        "apply_url": "https://www.myhome.go.kr",
+        "collected_at": "2026-12-18T22:40:48.231229+09:00",
+        "raw_hash": "12df461e650438a4",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T22:40:48.233015+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
     }
   ]
 }
