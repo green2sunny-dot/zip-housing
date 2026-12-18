@@ -23,7 +23,7 @@ DATA_DIR = BASE_DIR / "data"
 ANNOUNCEMENTS_FILE = DATA_DIR / "announcements.json"
 PENDING_FILE = DATA_DIR / "pending_changes.json"
 
-LH_API = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
+LH_API = "http://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
 
 TARGET_KEYWORDS = [
     "가정 밖 청소년", "가정밖청소년", "유스타트", "청소년쉼터", "쉼터",
@@ -78,7 +78,7 @@ def _fetch_page(api_key: str, page: int = 1, per_page: int = 100,
         f"&PAN_ST_DT={pan_st_dt}&PAN_ED_DT={pan_ed_dt}"
     )
     try:
-        resp = requests.get(url, timeout=15)
+        resp = requests.get(url, timeout=30)
         resp.raise_for_status()
         data = resp.json()
 
