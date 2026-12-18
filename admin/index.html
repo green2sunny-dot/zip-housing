@@ -315,7 +315,7 @@ body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(
 // 인증 (클라이언트 측 — 단순 비밀번호 보호)
 // 실제 운영 시 Supabase Auth 등 서버 측 인증으로 교체 권장
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-const ADMIN_PW_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"; // "admin" SHA-256
+const ADMIN_PW_HASH = "c0704d2d358b5c5694802b685b972548bfcd61586eb5f9a78b30d3f2e426b1b7";
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
