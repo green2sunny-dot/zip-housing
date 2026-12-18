@@ -1,0 +1,114 @@
+{
+  "changes": [
+    {
+      "type": "new_announcement",
+      "data": {
+        "id": "lh_06c4e4c606574527",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "api",
+        "title": "[테스트] 가정 밖 청소년 유스타트 매입임대 입주자 모집공고",
+        "announcement_no": "TEST-001",
+        "region": "서울특별시",
+        "supply_type": "매입임대",
+        "apply_start": "2025-01-01",
+        "apply_end": "2025-01-31",
+        "apply_url": "https://apply.lh.or.kr",
+        "collected_at": "2026-12-18T21:48:49.292207+09:00",
+        "raw_hash": "06c4e4c606574527",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "homeless_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T21:48:49.294096+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "type": "new_announcement",
+      "data": {
+        "id": "lh_fd387d758bbbb7ec",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "api",
+        "title": "[테스트] 청년전세임대(단독형) 입주자 모집공고 — 쉼터 퇴소 청소년 우선",
+        "announcement_no": "TEST-002",
+        "region": "경기도",
+        "supply_type": "전세임대",
+        "apply_start": "2025-02-01",
+        "apply_end": "2025-02-28",
+        "apply_url": "https://apply.lh.or.kr",
+        "collected_at": "2026-12-18T21:48:49.292264+09:00",
+        "raw_hash": "fd387d758bbbb7ec",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "homeless_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T21:48:49.294105+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "type": "news_alert",
+      "data": {
+        "id": "news_test001",
+        "source_type": "naver_news",
+        "title": "[테스트] 가정 밖 청소년 주거지원 확대 — 여성가족부 발표",
+        "summary": "여성가족부가 가정 밖 청소년 주거지원 프로그램을 확대한다고 발표했다. 쉼터 퇴소 후 5년 이내 청소년에 대한 LH 임대주택 지원을 강화하는 내용이 포함됐다.",
+        "press": "정책뉴스",
+        "link": "https://www.korea.kr",
+        "published_at": "Mon, 01 Jan 2025 09:00:00 +0900",
+        "search_query": "가정 밖 청소년 주거지원",
+        "relevance_score": 8,
+        "official_verified": false,
+        "needs_official_check": true,
+        "can_auto_apply": false,
+        "collected_at": "2026-12-18T21:49:16.344568+09:00",
+        "raw_hash": "test_hash_001",
+        "approval_status": "news_only"
+      },
+      "detected_at": "2026-12-18T21:49:16.371772+09:00",
+      "approval_status": "news_only",
+      "auto_approvable": false,
+      "review_note": "뉴스 기사 — 공식 발표 확인 후에만 정책 반영 가능"
+    },
+    {
+      "type": "broken_link",
+      "data": {
+        "url": "https://www.kyci.or.kr/Shelter/center_list.new.asp",
+        "policy": "일시 청소년 쉼터",
+        "type": "apply_link",
+        "checked_at": "2026-12-18T21:49:20.997307+09:00",
+        "status": "error",
+        "code": 400,
+        "accessible": false,
+        "error": "HTTP 400"
+      },
+      "detected_at": "2026-12-18T21:49:20.997307+09:00",
+      "approval_status": "pending",
+      "auto_approvable": false,
+      "review_note": "링크 접근 불가: HTTP 400"
+    },
+    {
+      "type": "broken_link",
+      "data": {
+        "url": "https://youth.seoul.go.kr",
+        "policy": "서울시 청년월세지원사업",
+        "type": "apply_link",
+        "checked_at": "2026-12-18T21:49:20.997307+09:00",
+        "status": "error",
+        "code": 404,
+        "accessible": false,
+        "error": "HTTP 404"
+      },
+      "detected_at": "2026-12-18T21:49:20.997307+09:00",
+      "approval_status": "pending",
+      "auto_approvable": false,
+      "review_note": "링크 접근 불가: HTTP 404"
+    }
+  ]
+}

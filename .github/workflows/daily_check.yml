@@ -1,0 +1,64 @@
+name: 일일 점검 (매일 오전 6시 KST)
+
+on:
+  schedule:
+    # 오전 6시 KST = 21:00 UTC 전날
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - run: pip install requests
+
+      - name: 링크 유효성 검사
+        run: python scripts/collectors/link_checker.py
+
+      - name: 복지로 서비스 수집
+        env:
+          WELFARE_API_KEY: ${{ secrets.WELFARE_API_KEY }}
+        run: python scripts/collectors/welfare_scraper.py
+
+      - name: 데이터 무결성 검사
+        run: python scripts/change_detector.py
+
+      - name: 일일 뉴스 다이제스트 발송 (오전 9시)
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_BASE_URL: ${{ secrets.ADMIN_BASE_URL }}
+        run: python scripts/notifier.py daily
+
+      - name: 긴급 알림 확인
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_BASE_URL: ${{ secrets.ADMIN_BASE_URL }}
+        run: python scripts/notifier.py immediate
+
+      - name: 데이터 커밋
+        run: |
+          git config user.name "zip-housing-bot"
+          git config user.email "bot@zip-housing.kr"
+          git add data/
+          git diff --cached --quiet || git commit -m "자동: 일일 점검 $(TZ='Asia/Seoul' date '+%Y-%m-%d KST')"
+          git push

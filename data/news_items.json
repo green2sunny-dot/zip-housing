@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "news_test001",
+      "source_type": "naver_news",
+      "title": "[테스트] 가정 밖 청소년 주거지원 확대 — 여성가족부 발표",
+      "summary": "여성가족부가 가정 밖 청소년 주거지원 프로그램을 확대한다고 발표했다. 쉼터 퇴소 후 5년 이내 청소년에 대한 LH 임대주택 지원을 강화하는 내용이 포함됐다.",
+      "press": "정책뉴스",
+      "link": "https://www.korea.kr",
+      "published_at": "Mon, 01 Jan 2025 09:00:00 +0900",
+      "search_query": "가정 밖 청소년 주거지원",
+      "relevance_score": 8,
+      "official_verified": false,
+      "needs_official_check": true,
+      "can_auto_apply": false,
+      "collected_at": "2026-12-18T21:49:16.344568+09:00",
+      "raw_hash": "test_hash_001",
+      "approval_status": "news_only"
+    }
+  ],
+  "last_updated": "2026-12-18T21:49:16.344715+09:00"
+}

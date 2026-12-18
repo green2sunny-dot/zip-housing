@@ -1,0 +1,491 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "last_updated": "2024-11-01",
+    "last_checked": "2024-11-01",
+    "schema_version": 2
+  },
+  "programs": {
+    "일시 청소년 쉼터": {
+      "id": "shelter_temp",
+      "cat": "청소년 복지시설",
+      "emoji": "🏠",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "오늘 밤 머물 곳이 없을 때의 첫 번째 안전망. 24시간~7일 무료 보호.",
+      "fin": {
+        "deposit": "없음",
+        "monthly": "무료",
+        "duration": "24시간~7일",
+        "region": "전국"
+      },
+      "apply": [
+        {"text": "청소년 상담 1388에 전화하면 가장 가까운 쉼터로 바로 연결해줘요.", "link": null},
+        {"text": "지역별 쉼터를 직접 검색해서 연락할 수도 있어요.", "link": {"label": "지역별 쉼터 찾기", "url": "https://www.kyci.or.kr/Shelter/center_list.new.asp"}}
+      ],
+      "docs": [],
+      "source": "여성가족부 · kyci.or.kr",
+      "source_url": "https://www.mogef.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["단기 청소년 쉼터", "중장기 청소년 쉼터"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "단기 청소년 쉼터": {
+      "id": "shelter_short",
+      "cat": "청소년 복지시설",
+      "emoji": "🏘️",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "가정으로 돌아가기 어려운 청소년. 최대 24개월 의식주·상담·의료 지원.",
+      "fin": {
+        "deposit": "없음",
+        "monthly": "무료",
+        "duration": "3개월~최대 24개월",
+        "region": "전국"
+      },
+      "apply": [
+        {"text": "청소년 상담 1388 또는 지역 쉼터에 직접 문의하세요.", "link": null},
+        {"text": "지역별 쉼터를 검색하여 연락해보세요.", "link": {"label": "지역별 쉼터 찾기", "url": "https://www.kyci.or.kr/Shelter/center_list.new.asp"}}
+      ],
+      "docs": [],
+      "source": "여성가족부 · kyci.or.kr",
+      "source_url": "https://www.mogef.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["일시 청소년 쉼터", "중장기 청소년 쉼터"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "중장기 청소년 쉼터": {
+      "id": "shelter_long",
+      "cat": "청소년 복지시설",
+      "emoji": "🏡",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "오랫동안 보호와 자립 준비가 필요한 청소년. 최대 4년 생활 지원.",
+      "fin": {
+        "deposit": "없음",
+        "monthly": "무료",
+        "duration": "3년~최대 4년",
+        "region": "전국"
+      },
+      "apply": [
+        {"text": "청소년 상담 1388 또는 지역 쉼터에 직접 문의하세요.", "link": {"label": "지역별 쉼터 찾기", "url": "https://www.kyci.or.kr/Shelter/center_list.new.asp"}}
+      ],
+      "docs": [],
+      "source": "여성가족부 · kyci.or.kr",
+      "source_url": "https://www.mogef.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["일시 청소년 쉼터", "단기 청소년 쉼터"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "청소년 자립지원관": {
+      "id": "youth_independence",
+      "cat": "LH 주거 지원 준비",
+      "emoji": "📋",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "보증금 100만원이 어려울 때, 자립지원관을 통해 공공임대 추천서를 받을 수 있어요.",
+      "fin": {
+        "deposit": "당장 필요 없음",
+        "monthly": "자립지원관 내 생활",
+        "duration": "추천서 발급까지",
+        "region": "전국"
+      },
+      "apply": [
+        {"text": "1388 또는 마지막 이용 쉼터에 연락해서 자립지원관 연계를 요청하세요.", "link": null},
+        {"text": "자립지원관을 통해 공공임대 추천서를 발급받은 후, LH 유스타트로 신청하세요.", "link": {"label": "LH 청약센터", "url": "https://apply.lh.or.kr"}}
+      ],
+      "docs": [],
+      "source": "여성가족부",
+      "source_url": "https://www.mogef.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "note": "자립지원관에서 공공임대 추천서를 받은 뒤, 보증금 100만원을 마련하면 LH 유스타트 신청이 가능해요.",
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "소년소녀가정 전세임대": {
+      "id": "lh_youth_jeonse_solo_free",
+      "cat": "LH 주거 지원",
+      "emoji": "🏠",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "만 20세 이하 가정 밖 청소년 전용. 임대료·보증금 모두 0원.",
+      "fin": {
+        "deposit": "없음 (0원)",
+        "monthly": "0원 (만 20세까지)",
+        "duration": "만 20세까지 무료, 이후 2년마다 재계약 최대 30년",
+        "region": "전국"
+      },
+      "age_min": 9,
+      "age_max": 20,
+      "apply": [
+        {"text": "LH 유스타트 앱을 다운로드하고 회원가입해요.", "link": {"label": "LH 청약센터 바로가기", "url": "https://apply.lh.or.kr"}},
+        {"text": "앱 내에서 소년소녀가정 전세임대를 검색해 신청해요.", "link": null},
+        {"text": "상세 신청 방법은 부록의 LH 신청 가이드를 참고해요.", "link": null}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["청년 전세임대 단독형", "LH 매입임대(가정 밖 청소년)"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "청년 전세임대 단독형": {
+      "id": "lh_youth_jeonse_solo",
+      "cat": "LH 주거 지원",
+      "emoji": "🔑",
+      "target_type": ["homeless_youth"],
+      "region": "서울·경기 외 전국",
+      "status": "active",
+      "summary": "혼자 살 때. 내가 원하는 집을 LH가 전세 계약해서 재임대. 만 22세까지 월세 0원.",
+      "fin": {
+        "deposit": "100만원",
+        "monthly": "0원 (만 22세까지) / 이후 낮은 이자",
+        "duration": "만 20세까지 + 2년마다 재계약, 최대 30년",
+        "region": "서울·경기 외 전국"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "deposit_amount": 1000000,
+      "apply": [
+        {"text": "LH 유스타트 앱을 다운로드하고 회원가입해요.", "link": {"label": "LH 청약센터 바로가기", "url": "https://apply.lh.or.kr"}},
+        {"text": "앱 내에서 청년전세임대 단독형을 검색해 신청해요.", "link": null},
+        {"text": "입·퇴소확인서와 공공임대 추천서를 모두 준비한 뒤 신청하세요.", "link": null}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "공공임대 추천서", "how": "마지막 이용 쉼터 또는 청소년 자립지원관", "online": false, "cost": "무료", "link": null},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["LH 매입임대(가정 밖 청소년)", "LH 건설임대(가정 밖 청소년)", "청년 전세임대 셰어형"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "청년 전세임대 셰어형": {
+      "id": "lh_youth_jeonse_share",
+      "cat": "LH 주거 지원",
+      "emoji": "👥",
+      "target_type": ["homeless_youth"],
+      "region": "서울·경기 외 전국",
+      "status": "active",
+      "summary": "동성 친구·형제자매와 함께 살 때. 보증금 없음. 만 22세까지 월세 0원.",
+      "fin": {
+        "deposit": "없음 (0원)",
+        "monthly": "0원 (만 22세까지)",
+        "duration": "만 20세까지 + 2년마다 재계약, 최대 30년",
+        "region": "서울·경기 외 전국"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "deposit_amount": 0,
+      "apply": [
+        {"text": "LH 유스타트 앱을 다운로드하고 회원가입해요.", "link": {"label": "LH 청약센터 바로가기", "url": "https://apply.lh.or.kr"}},
+        {"text": "앱 내에서 청년전세임대 셰어형을 검색해 신청해요.", "link": null}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "공공임대 추천서", "how": "마지막 이용 쉼터 또는 청소년 자립지원관", "online": false, "cost": "무료", "link": null},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "note": "동성 친구 또는 형제·자매·남매만 가능해요. 2인 이상이어야 해요.",
+      "comparePeers": ["청년 전세임대 단독형", "LH 매입임대(가정 밖 청소년)", "LH 건설임대(가정 밖 청소년)"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "LH 매입임대(가정 밖 청소년)": {
+      "id": "lh_purchase_homeless",
+      "cat": "LH 주거 지원",
+      "emoji": "🏘️",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "LH 소유 빌라·오피스텔. 상권 좋고 기본 옵션 있는 경우 많음. 월세 예상 가능.",
+      "fin": {
+        "deposit": "100만원",
+        "monthly": "시세의 30~50% (예상 가능한 정해진 금액)",
+        "duration": "2년 계약 + 반복 연장",
+        "region": "전국"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "deposit_amount": 1000000,
+      "apply": [
+        {"text": "LH 유스타트 앱을 다운로드하고 회원가입해요.", "link": {"label": "LH 청약센터 바로가기", "url": "https://apply.lh.or.kr"}},
+        {"text": "앱 내에서 매입임대(가정 밖 청소년)를 신청해요.", "link": null}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "공공임대 추천서", "how": "마지막 이용 쉼터 또는 청소년 자립지원관", "online": false, "cost": "무료", "link": null},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "comparePeers": ["청년 전세임대 단독형", "LH 건설임대(가정 밖 청소년)", "청년 전세임대 셰어형"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "LH 건설임대(가정 밖 청소년)": {
+      "id": "lh_construct_homeless",
+      "cat": "LH 주거 지원",
+      "emoji": "🏢",
+      "target_type": ["homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "summary": "LH 소유 아파트. 한 곳에서 오래 안정적으로 거주. 단, 1회만 입주 가능.",
+      "fin": {
+        "deposit": "100만원",
+        "monthly": "시세의 30~50%",
+        "duration": "최대 10년 (2년마다 재계약)",
+        "region": "전국"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "deposit_amount": 1000000,
+      "apply": [
+        {"text": "LH 유스타트 앱을 다운로드하고 회원가입해요.", "link": {"label": "LH 청약센터 바로가기", "url": "https://apply.lh.or.kr"}},
+        {"text": "앱 내에서 건설임대(가정 밖 청소년)를 신청해요.", "link": null}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "공공임대 추천서", "how": "마지막 이용 쉼터 또는 청소년 자립지원관", "online": false, "cost": "무료", "link": null},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "note": "가정 밖 청소년 자격으로 1회만 입주 가능해요.",
+      "comparePeers": ["청년 전세임대 단독형", "LH 매입임대(가정 밖 청소년)", "청년 전세임대 셰어형"],
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "GH 행복주택·매입·전세임대": {
+      "id": "gh_housing",
+      "cat": "경기도 주거 지원",
+      "emoji": "🏙️",
+      "target_type": ["homeless_youth"],
+      "region": "경기도",
+      "status": "active",
+      "summary": "경기도 거주 희망자. GH에서 행복주택·매입임대·전세임대 모두 신청 가능.",
+      "fin": {
+        "deposit": "유형별 상이 (600만원 이상 필요할 수 있음)",
+        "monthly": "시세 이하",
+        "duration": "유형별 상이",
+        "region": "경기도"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "apply": [
+        {"text": "GH(경기주택도시공사) 홈페이지에서 모집 공고를 확인하세요.", "link": {"label": "GH 홈페이지", "url": "https://www.gh.or.kr"}},
+        {"text": "LH 유스타트를 통해서도 신청 가능해요.", "link": {"label": "LH 청약센터", "url": "https://apply.lh.or.kr"}}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "GH 경기주택도시공사",
+      "source_url": "https://www.gh.or.kr",
+      "apply_url": "https://www.gh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "note": "GH는 경기도 내에 있는 집만 있어요. 600만원이 필요할 수 있으니 사전에 확인하세요.",
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "SH 임대주택": {
+      "id": "sh_housing",
+      "cat": "서울시 주거 지원",
+      "emoji": "🏙️",
+      "target_type": ["homeless_youth"],
+      "region": "서울",
+      "status": "active",
+      "summary": "서울 거주 희망자. 서울에 1년 이상 거주 이력 있으면 가산점 혜택.",
+      "fin": {
+        "deposit": "유형별 상이",
+        "monthly": "시세 이하",
+        "duration": "유형별 상이",
+        "region": "서울"
+      },
+      "age_min": 19,
+      "age_max": null,
+      "apply": [
+        {"text": "SH(서울주택도시공사) 청약플러스 앱 또는 홈페이지에서 모집 공고를 확인하세요.", "link": {"label": "SH 청약플러스", "url": "https://www.i-sh.co.kr"}}
+      ],
+      "docs": [
+        {"name": "입·퇴소확인서", "how": "마지막 이용 쉼터 또는 1388 홈페이지", "online": true, "cost": "무료", "link": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01"},
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"}
+      ],
+      "source": "SH 서울주택도시공사",
+      "source_url": "https://www.i-sh.co.kr",
+      "apply_url": "https://www.i-sh.co.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    },
+    "LH 주거취약계층 전세임대": {
+      "id": "lh_vulnerable_jeonse",
+      "cat": "주거취약계층 지원",
+      "emoji": "🏚️",
+      "target_type": ["housing_vulnerable"],
+      "region": "전국",
+      "status": "active",
+      "summary": "고시원·쪽방 등 비주택에 거주 중인 분들이 저렴한 전세임대로 이주.",
+      "fin": {
+        "deposit": "유형별 상이 (낮음)",
+        "monthly": "저렴한 이자",
+        "duration": "장기 거주 가능",
+        "region": "전국"
+      },
+      "apply": [
+        {"text": "주민센터 또는 행정복지센터를 방문해서 신청하세요.", "link": null},
+        {"text": "또는 LH 주거복지 포털에서 온라인 신청도 가능해요.", "link": {"label": "LH 주거복지 포털", "url": "https://apply.lh.or.kr"}}
+      ],
+      "docs": [
+        {"name": "주민등록등본", "how": "정부24에서 발급", "online": true, "cost": "무료", "link": "https://www.gov.kr"},
+        {"name": "가족관계증명서", "how": "대법원 전자가족관계등록시스템", "online": true, "cost": "무료", "link": "https://efamily.scourt.go.kr"},
+        {"name": "건강보험료 납부확인서", "how": "국민건강보험공단 앱 또는 홈페이지", "online": true, "cost": "무료", "link": "https://www.nhis.or.kr"},
+        {"name": "소득 증빙 서류", "how": "국세청 홈택스에서 발급", "online": true, "cost": "무료", "link": "https://www.hometax.go.kr"}
+      ],
+      "source": "LH 한국토지주택공사",
+      "source_url": "https://www.lh.or.kr",
+      "apply_url": "https://apply.lh.or.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "note": "가구 소득·재산·자동차 기준이 있어요. 정확한 기준은 주민센터에서 확인하세요.",
+      "approval_status": "approved",
+      "policy_version": 1,
+      "change_history": []
+    }
+  },
+  "extra_programs": [
+    {
+      "id": "youth_special_support",
+      "cat": "위기청소년 전용",
+      "emergency": false,
+      "name": "위기청소년 특별지원사업",
+      "emoji": "🤝",
+      "target_type": ["homeless_youth", "crisis_youth"],
+      "region": "전국",
+      "status": "active",
+      "desc": "<p>주거 외에도 생활비·의료비·학업비 등 다방면으로 지원받을 수 있어요.</p><p>가정 밖 청소년이라면 대부분 신청 가능해요.</p>",
+      "conditions": ["만 9~24세 위기청소년", "가정 밖 청소년 포함", "소득 기준 있음 (주민센터 확인)"],
+      "how": "청소년상담복지센터 또는 ☎ 1388에 연락하면 연계해줘요.",
+      "link": null,
+      "source": "여성가족부",
+      "source_url": "https://www.mogef.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "approval_status": "approved"
+    },
+    {
+      "id": "seoul_youth_rent",
+      "cat": "서울",
+      "emergency": false,
+      "name": "서울시 청년월세지원사업",
+      "emoji": "💸",
+      "target_type": ["homeless_youth", "general_youth"],
+      "region": "서울",
+      "status": "active",
+      "desc": "서울에 사는 청년에게 월 최대 20만원씩 최대 12개월 월세를 직접 지원해줘요.",
+      "conditions": ["만 19~39세", "서울 거주", "중위소득 150% 이하", "무주택자", "부모와 별도 거주"],
+      "how": "서울 청년포털(youth.seoul.go.kr)에서 신청하세요.",
+      "link": "https://youth.seoul.go.kr",
+      "source": "서울특별시",
+      "source_url": "https://youth.seoul.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "approval_status": "approved"
+    },
+    {
+      "id": "seoul_emergency_fund",
+      "cat": "서울",
+      "emergency": false,
+      "name": "서울시 희망온돌 위기긴급지원기금",
+      "emoji": "🔥",
+      "target_type": ["crisis_youth"],
+      "region": "서울",
+      "status": "active",
+      "desc": "갑작스러운 위기 상황의 서울 시민에게 주거비·생활비를 긴급 지원해요.",
+      "conditions": ["서울 거주", "위기 상황 해당 (실직·질병·재난 등)", "소득·재산 기준 있음"],
+      "how": "동 주민센터 또는 희망온돌 ☎ 02-120에 연락하세요.",
+      "link": null,
+      "source": "서울특별시",
+      "source_url": "https://www.seoul.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "approval_status": "approved"
+    },
+    {
+      "id": "emergency_housing_support",
+      "cat": "전국",
+      "emergency": false,
+      "name": "긴급복지주거지원제도",
+      "emoji": "🏠",
+      "target_type": ["crisis_youth", "homeless_youth"],
+      "region": "전국",
+      "status": "active",
+      "desc": "갑작스러운 위기(실직·질병·이혼·재난 등)로 주거가 불안정해진 가구에<br>임시 주거비를 지원해요.",
+      "conditions": ["위기 상황 해당", "소득·재산 기준 있음"],
+      "how": "주민센터 방문 또는 긴급복지 ☎ 129로 전화하세요.",
+      "link": null,
+      "source": "보건복지부",
+      "source_url": "https://www.mohw.go.kr",
+      "verified": "2024.11",
+      "verified_date": "2024-11-01",
+      "approval_status": "approved"
+    }
+  ],
+  "announcements": [],
+  "pending_changes": [],
+  "news_items": []
+}

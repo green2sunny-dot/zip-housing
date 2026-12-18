@@ -1,0 +1,57 @@
+name: LH 모집공고 수집 (1시간마다)
+
+on:
+  schedule:
+    # 매시간 정각 실행 (KST = UTC+9)
+    - cron: '0 * * * *'
+  workflow_dispatch:  # 수동 실행 허용
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 의존성 설치
+        run: pip install requests xmltodict
+
+      - name: LH 공고 수집
+        env:
+          LH_API_KEY: ${{ secrets.LH_API_KEY }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_BASE_URL: ${{ secrets.ADMIN_BASE_URL }}
+        run: python scripts/collectors/lh_api.py
+
+      - name: 긴급 알림 발송
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_BASE_URL: ${{ secrets.ADMIN_BASE_URL }}
+        run: python scripts/notifier.py immediate
+
+      - name: 데이터 변경 커밋
+        run: |
+          git config user.name "zip-housing-bot"
+          git config user.email "bot@zip-housing.kr"
+          git add data/
+          git diff --cached --quiet || git commit -m "자동: LH 공고 업데이트 $(TZ='Asia/Seoul' date '+%Y-%m-%d %H:%M KST')"
+          git push
