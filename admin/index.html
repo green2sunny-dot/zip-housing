@@ -220,7 +220,17 @@ body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(
   .dash-grid{grid-template-columns:repeat(2,1fr)}
   .change-actions{flex-direction:column;gap:4px}
   .ann-grid{grid-template-columns:1fr}
-  .admin-nav{display:none}
+  .admin-header{flex-wrap:wrap;padding:12px 14px;gap:0}
+  .admin-logo{flex:1}
+  .admin-nav{
+    order:3;width:100%;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    gap:0;padding:6px 0 2px;
+    scrollbar-width:none;border-top:1px solid rgba(255,255,255,.1);margin-top:8px;
+  }
+  .admin-nav::-webkit-scrollbar{display:none}
+  .admin-nav-btn{font-size:12px;padding:7px 12px;white-space:nowrap;flex-shrink:0}
+  .admin-logout{font-size:11px;padding:6px 10px}
 }
 
 .tab-content{display:none}
@@ -268,12 +278,12 @@ body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(
     <div id="tab-dashboard" class="tab-content active">
       <div class="refresh-time" id="last-refresh">마지막 로드: —</div>
       <div class="dash-grid">
-        <div class="dash-card"><div class="dash-label">전체 정책</div><div class="dash-value" id="d-total">—</div><div class="dash-sub">등록된 지원 프로그램</div></div>
-        <div class="dash-card urgent"><div class="dash-label">승인 대기</div><div class="dash-value" id="d-pending">—</div><div class="dash-sub">관리자 검토 필요</div></div>
-        <div class="dash-card"><div class="dash-label">모집공고</div><div class="dash-value" id="d-announcements">—</div><div class="dash-sub">수집된 LH 공고</div></div>
-        <div class="dash-card ok"><div class="dash-label">활성 정책</div><div class="dash-value" id="d-active">—</div><div class="dash-sub">현재 운영 중</div></div>
-        <div class="dash-card"><div class="dash-label">뉴스 항목</div><div class="dash-value" id="d-news">—</div><div class="dash-sub">모니터링된 기사</div></div>
-        <div class="dash-card"><div class="dash-label">링크 오류</div><div class="dash-value" id="d-broken">—</div><div class="dash-sub">접근 불가 URL</div></div>
+        <div class="dash-card" onclick="switchTab('policies')" style="cursor:pointer"><div class="dash-label">전체 정책</div><div class="dash-value" id="d-total">—</div><div class="dash-sub">등록된 지원 프로그램</div></div>
+        <div class="dash-card urgent" onclick="switchTab('pending')" style="cursor:pointer"><div class="dash-label">승인 대기</div><div class="dash-value" id="d-pending">—</div><div class="dash-sub">관리자 검토 필요</div></div>
+        <div class="dash-card" onclick="switchTab('announcements')" style="cursor:pointer"><div class="dash-label">모집공고</div><div class="dash-value" id="d-announcements">—</div><div class="dash-sub">수집된 LH 공고</div></div>
+        <div class="dash-card ok" onclick="switchTab('policies')" style="cursor:pointer"><div class="dash-label">활성 정책</div><div class="dash-value" id="d-active">—</div><div class="dash-sub">현재 운영 중</div></div>
+        <div class="dash-card" onclick="switchTab('pending')" style="cursor:pointer"><div class="dash-label">뉴스 항목</div><div class="dash-value" id="d-news">—</div><div class="dash-sub">모니터링된 기사</div></div>
+        <div class="dash-card" onclick="switchTab('pending')" style="cursor:pointer"><div class="dash-label">링크 오류</div><div class="dash-value" id="d-broken">—</div><div class="dash-sub">접근 불가 URL</div></div>
       </div>
       <div class="section-title">빠른 작업</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
