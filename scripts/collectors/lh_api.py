@@ -71,7 +71,27 @@ def _fetch_page(api_key: str, page: int = 1, per_page: int = 100) -> list:
 
         # 리스트 형식으로 바로 반환하는 경우
         if isinstance(data, list):
-            logger.info(f"리스트 응답: {len(data)}건, 첫 항목 키: {list(data[0].keys()) if data else '없음'}")
+            first_keys = list(data[0].keys()) if data else []
+            logger.info(f"리스트 응답: {len(data)}건, 첫 항목 키: {first_keys}")
+
+            # [{"dsSch": {...}}, ...] 구조 처리
+            if data and "dsSch" in data[0]:
+                announcements = []
+                for wrapper in data:
+                    ds = wrapper.get("dsSch", {})
+                    if isinstance(ds, list):
+                        announcements.extend(ds)
+                    elif isinstance(ds, dict):
+                        ds_list = ds.get("dsList", ds.get("dsDetail", []))
+                        if isinstance(ds_list, list):
+                            announcements.extend(ds_list)
+                        elif isinstance(ds_list, dict):
+                            announcements.append(ds_list)
+                        else:
+                            announcements.append(ds)
+                logger.info(f"dsSch 언래핑 후: {len(announcements)}건, 샘플 키: {list(announcements[0].keys()) if announcements else '없음'}")
+                return announcements
+
             return data
 
         # 딕셔너리 형식
