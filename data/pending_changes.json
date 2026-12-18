@@ -14081,6 +14081,818 @@
       "detected_at": "2026-12-18T23:43:28.877368+09:00",
       "approval_status": "pending",
       "auto_approvable": true
+    },
+    {
+      "id": "chg_4bdc43e3b7a6765d",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_4bdc43e3b7a6765d",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "광주하남·우산·영광단주 행복주택 입주자격완화 예비입주자 모집",
+        "announcement_no": "2015122300021199",
+        "region": "전남광주통합특별시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.12.15",
+        "apply_end": "2026.12.29",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021199&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.219901+09:00",
+        "raw_hash": "4bdc43e3b7a6765d",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233443+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_121ed2040b6f1698",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_121ed2040b6f1698",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "장성삼계 행복주택 예비입주자 모집(2026.12.15)",
+        "announcement_no": "2015122300021211",
+        "region": "전남광주통합특별시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.12.15",
+        "apply_end": "2026.12.30",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021211&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.219916+09:00",
+        "raw_hash": "121ed2040b6f1698",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233456+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_eda6782cc9f00c00",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_eda6782cc9f00c00",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "광주첨단 H-1BL 행복주택 예비입주자 모집(2026.12.15.공고)",
+        "announcement_no": "2015122300021210",
+        "region": "전남광주통합특별시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.12.15",
+        "apply_end": "2026.12.30",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021210&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.219927+09:00",
+        "raw_hash": "eda6782cc9f00c00",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233458+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_a5e0e16f43e6cbab",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_a5e0e16f43e6cbab",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "철원갈말2 행복주택 입주자 모집",
+        "announcement_no": "2015122300020357",
+        "region": "강원특별자치도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.10",
+        "apply_end": "2026.07.31",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020357&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221092+09:00",
+        "raw_hash": "a5e0e16f43e6cbab",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233459+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_4782e62b8f70cb0a",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_4782e62b8f70cb0a",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[세종]행정중심복합도시4-2M2(새나루12)행복주택 입주자격완화 예비입주자모집공고(2026.07.09 공고)",
+        "announcement_no": "2015122300020350",
+        "region": "세종특별자치시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.09",
+        "apply_end": "2026.07.23",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020350&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221101+09:00",
+        "raw_hash": "4782e62b8f70cb0a",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233460+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_55e0be8f280a37ae",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_55e0be8f280a37ae",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "김제대검산, 정읍수성, 정읍시기, 정읍첨단 행복주택 입주자격완화 예비자 모집 공고('26.07.08.)",
+        "announcement_no": "2015122300020344",
+        "region": "전북특별자치도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.08",
+        "apply_end": "2026.07.23",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020344&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221111+09:00",
+        "raw_hash": "55e0be8f280a37ae",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233461+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_3e4eb011211be595",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_3e4eb011211be595",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "당진석문3(자격완화), 당진우강송산, (구)예산군청 행복주택 예비입주자 모집(2026.07.06)",
+        "announcement_no": "2015122300020198",
+        "region": "충청남도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.06",
+        "apply_end": "2026.07.23",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020198&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221120+09:00",
+        "raw_hash": "3e4eb011211be595",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233462+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_5859173564e17a08",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_5859173564e17a08",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]대구광역시 북구, 중구, 남구, 서구 행복주택 예비입주자 모집",
+        "announcement_no": "2015122300020309",
+        "region": "대구광역시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.06",
+        "apply_end": "2026.07.09",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020309&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221130+09:00",
+        "raw_hash": "5859173564e17a08",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233465+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_fabaf097943b587e",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_fabaf097943b587e",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "부천원종 C1블록(원종휴튼3단지) 행복주택(일자리연계형 지원주택) 입주자 추가모집",
+        "announcement_no": "2015122300020276",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.02",
+        "apply_end": "2026.07.16",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020276&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221139+09:00",
+        "raw_hash": "fabaf097943b587e",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233466+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_a89a1c28fb7a63e5",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_a89a1c28fb7a63e5",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]김포시 행복주택 입주자격완화 예비입주자 모집[선계약후검증]('26.07.02.)",
+        "announcement_no": "2015122300020294",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.02",
+        "apply_end": "2026.07.16",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020294&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221150+09:00",
+        "raw_hash": "a89a1c28fb7a63e5",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233467+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_fd41f0082159bcbd",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_fd41f0082159bcbd",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "김포시 행복주택 입주자격완화 예비입주자 모집[선계약후검증]('26.07.02.)",
+        "announcement_no": "2015122300020259",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.02",
+        "apply_end": "2026.07.16",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020259&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221160+09:00",
+        "raw_hash": "fd41f0082159bcbd",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233468+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_17e4ad3cc30052c9",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_17e4ad3cc30052c9",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "물금2 천년나무(17형) 행복주택 선착순 동호지정 모집(입주자격완화,선계약 후검증)",
+        "announcement_no": "2015122300020266",
+        "region": "경상남도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.01",
+        "apply_end": "2026.08.12",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020266&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221171+09:00",
+        "raw_hash": "17e4ad3cc30052c9",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233469+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_1a16c434cd736f57",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_1a16c434cd736f57",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "여주역세권 행복주택 예비입주자 모집(26.07.01)",
+        "announcement_no": "2015122300020253",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.07.01",
+        "apply_end": "2026.07.16",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020253&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221180+09:00",
+        "raw_hash": "1a16c434cd736f57",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233472+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_b118b3b5e2e6503f",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_b118b3b5e2e6503f",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]군포송정A-1BL 행복주택 입주자격완화 예비입주자 모집",
+        "announcement_no": "2015122300020261",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.30",
+        "apply_end": "2026.07.08",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020261&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221198+09:00",
+        "raw_hash": "b118b3b5e2e6503f",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233473+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_173c2336d1489cd2",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_173c2336d1489cd2",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "군포송정A-1BL 행복주택 입주자격완화 예비입주자 모집",
+        "announcement_no": "2015122300020242",
+        "region": "경기도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.30",
+        "apply_end": "2026.07.08",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221207+09:00",
+        "raw_hash": "173c2336d1489cd2",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233474+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_80f047460c2c4efc",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_80f047460c2c4efc",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "세종서창, 해밀행복주택 예비입주자 모집공고문(2026.06.25)",
+        "announcement_no": "2015122300020207",
+        "region": "세종특별자치시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.25",
+        "apply_end": "2026.07.09",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020207&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221216+09:00",
+        "raw_hash": "80f047460c2c4efc",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233475+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_817047b3b510b75b",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_817047b3b510b75b",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]대구광역시 북구, 중구, 남구, 서구 행복주택 예비입주자 모집",
+        "announcement_no": "2015122300020220",
+        "region": "대구광역시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.24",
+        "apply_end": "2026.07.09",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020220&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221226+09:00",
+        "raw_hash": "817047b3b510b75b",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233475+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_9cb6cc7715cda146",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_9cb6cc7715cda146",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]물금2 천년나무(17형) 행복주택 잔여물량(68호) 선착순 동호지정 모집(입주자격완화,선게약 후검증)",
+        "announcement_no": "2015122300020187",
+        "region": "경상남도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.22",
+        "apply_end": "2026.06.30",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020187&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221235+09:00",
+        "raw_hash": "9cb6cc7715cda146",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233476+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_f4a64afe543ce608",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_f4a64afe543ce608",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "대전상서 행복주택 입주자격완화 예비입주자 모집(2026.06.22)",
+        "announcement_no": "2015122300020082",
+        "region": "대전광역시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.22",
+        "apply_end": "2026.07.08",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020082&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221244+09:00",
+        "raw_hash": "f4a64afe543ce608",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233479+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_e10b31604c454c54",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_e10b31604c454c54",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]경북서부권 김천삼락 행복주택 입주자격완화 예비입주자 모집",
+        "announcement_no": "2015122300020183",
+        "region": "경상북도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.22",
+        "apply_end": "2026.07.02",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020183&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221253+09:00",
+        "raw_hash": "e10b31604c454c54",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233480+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_6a37b0e20206a90d",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_6a37b0e20206a90d",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]경북서부권 구미시, 김천시, 의성군 행복주택 예비입주자 모집",
+        "announcement_no": "2015122300020182",
+        "region": "경상북도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.22",
+        "apply_end": "2026.07.01",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020182&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221264+09:00",
+        "raw_hash": "6a37b0e20206a90d",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233481+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_e23b77da789c86c4",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_e23b77da789c86c4",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]물금2 천년나무(17형) 행복주택 잔여물량 선착순 동호지정 모집(입주자격완화,선계약 후검증)",
+        "announcement_no": "2015122300020138",
+        "region": "경상남도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.22",
+        "apply_end": "2026.06.30",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020138&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221273+09:00",
+        "raw_hash": "e23b77da789c86c4",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233482+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_6f7fc88676b54561",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_6f7fc88676b54561",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "대구광역시 북구, 중구, 남구, 서구 행복주택 예비입주자 모집",
+        "announcement_no": "2015122300020168",
+        "region": "대구광역시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.19",
+        "apply_end": "2026.07.09",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020168&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221283+09:00",
+        "raw_hash": "6f7fc88676b54561",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233483+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_a1fa8edc15fcb763",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_a1fa8edc15fcb763",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "포항블루밸리 행복주택 선착순 동호지정 상시모집(입주자격 완화, 통합공임 일반계층 추가, 선계약 후검증)",
+        "announcement_no": "2015122300020042",
+        "region": "경상북도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.19",
+        "apply_end": "2026.08.04",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020042&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221314+09:00",
+        "raw_hash": "a1fa8edc15fcb763",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233483+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_49925461543520cc",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_49925461543520cc",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]목포용해5(법원), 목포용해2 6-1(포미6), 영암용앙3, 영암남풍 행복주택 예비입주자 모집",
+        "announcement_no": "2015122300020162",
+        "region": "전남광주통합특별시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.18",
+        "apply_end": "2026.07.02",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020162&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221325+09:00",
+        "raw_hash": "49925461543520cc",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233484+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_6bc8a14641a43f8d",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_6bc8a14641a43f8d",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "강화신문1 행복주택 예비입주자 모집공고(2026.06.18)",
+        "announcement_no": "2015122300020164",
+        "region": "인천광역시",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.18",
+        "apply_end": "2026.06.29",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020164&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221335+09:00",
+        "raw_hash": "6bc8a14641a43f8d",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233485+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_a589ee732bda4ef5",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_a589ee732bda4ef5",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "충북남부권 행복주택 입주자격완화 예비자 모집",
+        "announcement_no": "2015122300020059",
+        "region": "충청북도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.18",
+        "apply_end": "2026.06.30",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020059&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221344+09:00",
+        "raw_hash": "a589ee732bda4ef5",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233486+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_607e719f804c9ab6",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_607e719f804c9ab6",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]경북북부권 행복주택 예비입주자 모집(경북도청-입주자격완화,문경흥덕)",
+        "announcement_no": "2015122300020169",
+        "region": "경상북도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.18",
+        "apply_end": "2026.07.03",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020169&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221354+09:00",
+        "raw_hash": "607e719f804c9ab6",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233487+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
+    },
+    {
+      "id": "chg_5ded4c6361104da6",
+      "type": "new_announcement",
+      "severity": "minor",
+      "data": {
+        "id": "lh_5ded4c6361104da6",
+        "source": "LH 한국토지주택공사",
+        "source_url": "https://apply.lh.or.kr",
+        "source_type": "lh_api",
+        "title": "[정정공고]제주지역 행복주택 예비입주자 모집[2026.04.15(신혼부부, 한부모계층 입주자격완화)]",
+        "announcement_no": "2015122300020167",
+        "region": "제주특별자치도",
+        "supply_type": "행복주택",
+        "apply_start": "2026.06.18",
+        "apply_end": "2026.04.29",
+        "apply_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020167&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+        "collected_at": "2026-12-18T23:47:23.221363+09:00",
+        "raw_hash": "5ded4c6361104da6",
+        "status": "new",
+        "approval_status": "auto_approved",
+        "target_type": [
+          "general_youth"
+        ]
+      },
+      "detected_at": "2026-12-18T23:47:23.233488+09:00",
+      "approval_status": "pending",
+      "auto_approvable": true
     }
   ]
 }
