@@ -58,6 +58,23 @@
       "approval_status": "pending",
       "auto_approvable": false,
       "review_note": "복지로 서비스 — 자격진단 반영 전 관리자 검토 필요"
+    },
+    {
+      "type": "broken_link",
+      "data": {
+        "url": "https://www.1388.go.kr/sfi/YTOSP_SC_CRT_01",
+        "policy": "소년소녀가정 전세임대",
+        "type": "doc_link",
+        "checked_at": "2026-12-26T06:28:58.089208+09:00",
+        "status": "connection_error",
+        "code": null,
+        "accessible": false,
+        "error": "연결 불가"
+      },
+      "detected_at": "2026-12-26T06:28:58.089208+09:00",
+      "approval_status": "pending",
+      "auto_approvable": false,
+      "review_note": "링크 접근 불가: 연결 불가"
     }
   ]
 }
